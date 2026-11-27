@@ -1,0 +1,45 @@
+{% extends 'today_tab.html' %}
+{#- The "Help" tab in Messenger's window: the short answers, with /help for the rest. -#}
+{% block brand %}{{ _('Help') }}{% endblock %}
+{% block page %}
+	<div class="box">
+		<h2>{{ _('Getting Started') }}</h2>
+		<div class="boxb">
+			<h3>{{ _('Password wrong?') }}</h3>
+			{{ _('Use your <b>Messenger</b> password (set on <a href="%(url)s/account">your account</a>), not your Torii one.', url=public_url) }}
+			<h3>{{ _('Add your osu! friends') }}</h3>
+			{{ _('<a href="%(url)s/account">Your account</a> &raquo; <b>Import my osu! friends</b>.', url=public_url) }}
+			<h3>{{ _('Your Torii avatar') }}</h3>
+			{{ _('Save it from <a href="%(url)s/account">your account</a>, then click your picture in Messenger. Windows Live Messenger 8.5 and newer pick it up by themselves.', url=public_url) }}
+		</div>
+	</div>
+
+	<div class="box">
+		<h2>BanchoBot</h2>
+		<div class="boxb">
+			{{ _('Add <b>banchobot<wbr />@%(domain)s</b> and send:', domain=msn_domain) }}
+			<table class="stats" cellspacing="0">
+				<tr><td><b>!stats</b></td><td>{{ _('rank, pp, accuracy') }}</td></tr>
+				<tr><td><b>!recent</b></td><td>{{ _('your last play') }}</td></tr>
+				<tr><td><b>!best</b></td><td>{{ _('your top play') }}</td></tr>
+				<tr><td><b>!best rx</b></td><td>{{ _('on Relax (rx) or Autopilot (ap)') }}</td></tr>
+				<tr><td><b>!online</b></td><td>{{ _('who\'s on Torii') }}</td></tr>
+				<tr class="last"><td><b>!help</b></td><td>{{ _('everything else') }}</td></tr>
+			</table>
+		</div>
+	</div>
+
+	<div class="box">
+		<h2>{{ _('Something Wrong?') }}</h2>
+		<div class="boxb">
+			<h3>{{ _('A game or file never starts') }}</h3>
+			{{ _('Some school and work networks block those. Try another network.') }}
+			<h3>{{ _('Someone bothering you?') }}</h3>
+			{{ _('Right-click them and <b>Block</b>, then <a href="%(url)s/report">report them</a>.', url=public_url) }}
+		</div>
+	</div>
+
+	<div class="box">
+		<div class="boxb blue"><a href="{{ public_url }}/help"><b>{{ _('All the help') }} &raquo;</b></a></div>
+	</div>
+{% endblock %}

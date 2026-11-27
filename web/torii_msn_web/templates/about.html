@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{% block title %}{{ _('About') }} · Torii Messenger{% endblock %}
+{% block content %}
+<table class="newcontent" cellspacing="0" width="100%">
+	<tr>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_l.gif" width="12"></td>
+		<td class="topbg" width="367" height="82">{{ _('About Torii Messenger') }}</td>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_r.gif" width="12"></td>
+		<td width="1"><img height="101" alt="" src="/assets/msn/head_dotties.gif" width="1"></td>
+		<td class="headside" valign="middle" align="center">
+			<div class="headnum">{{ total }}</div>
+			<div class="headnumtext">{{ _('Torii player has an address') if total == 1 else _('Torii players have an address') }}</div>
+			<div class="headsub">{{ _('%(n)s signed in right now', n=online_count) }}</div>
+		</td>
+	</tr>
+	<tr><td height="9" colspan="5"></td></tr>
+</table>
+
+<table cellspacing="0" width="100%"><tr>
+<td valign="top" width="391">
+	{% call msn.getstarted(_('What is it?'), _('<a href="/download">Get Torii Messenger</a>')) %}
+		<div class="gh12"></div>
+		<div>{{ _("Torii Messenger is MSN Messenger, the real one from 2005, brought back for the people who play osu! on Torii. Microsoft switched its Messenger servers off years ago; we run a server that speaks the same language, so the old program signs in, shows who's online and chats like it always did.") }}</div>
+		<div class="gh12"></div>
+		<div>{{ _("Your Messenger account belongs to your Torii account: you sign in here with Torii, pick an <b>@%(domain)s</b> address, and that's who you are on Messenger.", domain=msn_domain) }}</div>
+		<div class="gh12"></div>
+	{% endcall %}
+
+	{% call msn.section(_('How It Works')) %}
+		<table cellspacing="0" width="100%">
+			<tr><td class="gh6" colspan="2"></td></tr>
+			{% call msn.feature('/assets/msn/icon_lg_fungames.gif', _('The server')) %}
+				{{ _('Messenger talks to <b>%(domain)s</b>, which runs <a href="https://gitlab.com/escargot-chat/server">Escargot</a>, the community-made MSN server (CC BY-NC 4.0), with changes of ours: Torii accounts, the osu! "now playing" line, your Torii avatar as your picture, and Messenger turning off for restricted accounts.', domain=msn_domain) }}
+			{% endcall %}
+			{{ msn.rule() }}
+			{% call msn.feature('/assets/msn/icon_lg_cat.gif', _('The program')) %}
+				{{ _("Messenger itself is Microsoft's own: Setup fetches the original installer from the Internet Archive and checks Microsoft's signature first. Then it adds Escargot's small switcher, so that when Messenger asks for Microsoft's old servers it reaches ours.") }}
+			{% endcall %}
+			{{ msn.rule() }}
+			{% call msn.feature('/assets/msn/icon_lg_parcont.gif', _('Your account')) %}
+				{{ _("Messenger has its own password, never your Torii one: old Messenger doesn't keep passwords safely. We don't read your chats. Staff can see who's signed in, sign people out and turn accounts off, and every time they do it goes in a log.") }}
+			{% endcall %}
+			<tr><td class="gh12" colspan="2">&nbsp;</td></tr>
+		</table>
+	{% endcall %}
+
+	{% call msn.section(_('What Works')) %}
+		{{ msn.client_support(clients, unsupported, notes=False) }}
+		<p class="greytext">{{ _('Every Messenger from MSN 1 (1999) to Windows Live Messenger 2009. Downloads and notes: <a href="/download">Get Messenger</a>.') }}</p>
+		<div class="gh6"></div>
+		<div class="sh">{{ _('Tried and working') }}</div>
+		<p>{{ _('Signing in, adding contacts, statuses and personal messages, chatting, display pictures (your Torii avatar too), the "now playing" line, BanchoBot and its alerts, importing your osu! friends, and games and activities.') }}</p>
+		<div class="sh">{{ _('Not tried yet') }}</div>
+		<p>{{ _('Group chats, file transfers, webcam and voice, winks and handwriting, and messages to people who are offline. They may work; tell us if you try them.') }}</p>
+		<div class="sh">{{ _('Not there') }}</div>
+		<p>{{ _("Anything else that needed Microsoft's own websites, like Spaces.") }}</p>
+	{% endcall %}
+</td>
+<td width="9"></td>
+<td valign="top">
+	{% call msn.bluebox(_('Thanks To')) %}
+		<table class="hbbtbl" cellspacing="0">
+			<tr><td class="gh12" colspan="2"></td></tr>
+			{{ msn.pill('https://gitlab.com/escargot-chat/server', _('Escargot, for the Messenger server')) }}
+			{{ msn.pill('https://archive.org/', _('The Internet Archive, for the installers and the 2005 pages this site is built on')) }}
+			{{ msn.pill(osu_url, _('Everyone on Torii')) }}
+			<tr><td class="gh12" colspan="2"></td></tr>
+		</table>
+	{% endcall %}
+	{% call msn.bluebox(_('More Help')) %}
+		<table class="hbbtbl" cellspacing="0">
+			<tr><td class="gh12" colspan="2"></td></tr>
+			{{ msn.pill('/download', _('How do I set it up?')) }}
+			{{ msn.pill('/account', _('Change my Messenger password')) }}
+			{{ msn.pill('/terms', _('Terms of Use')) }}
+			{{ msn.pill('/report', _('Report someone')) }}
+			<tr><td class="gh12" colspan="2"></td></tr>
+		</table>
+	{% endcall %}
+	<div class="aboutnote">{{ _("MSN Messenger, Windows Live Messenger and the MSN look belong to Microsoft. Torii Messenger isn't Microsoft's and isn't connected with them.") }}</div>
+</td>
+</tr></table>
+{% endblock %}

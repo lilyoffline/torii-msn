@@ -1,0 +1,21 @@
+diff --git a/core/backend.py b/core/backend.py
+index 16536a7..c4f8195 100644
+--- a/core/backend.py
++++ b/core/backend.py
+@@ -615,8 +615,14 @@ class BackendSession(Session):
+ 				needs_notify = True
+ 				notify_info_other = True
+ 		if 'media' in fields:
+-			if fields['media'] is not None:
+-				user.status.media = fields['media']
++			media = fields['media']
++			# Torii: what they're playing in osu! (the msn.shikkesora.com site sets it) stays when Messenger
++			# says "no music"; music they share themselves still wins.
++			if not media:
++				from front.torii_online import MEDIA as torii_media
++				media = torii_media.get(user.uuid) or media
++			if media is not None:
++				user.status.media = media
+ 				needs_notify = True
+ 				notify_info_other = True
+ 		if 'name' in fields:

@@ -1,0 +1,76 @@
+# MSN Messenger for Torii. Its own compose project, next to Torii's.
+#
+# Host networking throughout:
+#   escargot  0.0.0.0:1863 (sign-in), 0.0.0.0:1864 (chats), 127.0.0.1:8081 (its HTTP services),
+#             127.0.0.1:4308 (sysboard)
+#   web       127.0.0.1:8090 (the site: Torii sign-in, MSN accounts, downloads, who's online)
+#   bot       BanchoBot, signed in to Escargot like a Messenger client
+#   caddy     :80 and :443 for MSN_HOST (its own certificate; the record must be DNS-only, since Cloudflare can't
+#             carry 1863/1864). Ports in .env when something else already has 80/443 (README).
+#
+# Settings come from .env (see .env.example); the hosts are in .env and settings_local.py.
+services:
+  escargot:
+    build:
+      context: .
+      args:
+        MSN_HOST: ${MSN_HOST}
+        OSU_URL: ${OSU_URL}
+    image: torii-msn
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./settings_local.py:/app/settings_local.py:ro
+      - ./data:/data
+      # Offline messages and WLM display pictures (Escargot keeps them under its working directory).
+      - ./data/storage:/app/storage
+
+  web:
+    image: torii-msn
+    restart: unless-stopped
+    network_mode: host
+    command: ["python", "-m", "torii_msn_web"]
+    env_file: .env
+    environment:
+      PUBLIC_URL: https://${MSN_HOST}
+      MSN_DOMAIN: ${MSN_HOST}
+      ESCARGOT_URL: http://127.0.0.1:8081
+      LINKS_DB: /data/torii.sqlite
+      WEB_PORT: "8090"
+    volumes:
+      - ./settings_local.py:/app/settings_local.py:ro
+      - ./data:/data
+    depends_on: [escargot]
+
+  # BanchoBot on Messenger (banchobot@MSN_HOST): signs in like a client and answers !commands.
+  bot:
+    image: torii-msn
+    restart: unless-stopped
+    network_mode: host
+    command: ["python", "-m", "torii_msn_web.bot"]
+    env_file: .env
+    environment:
+      MSN_DOMAIN: ${MSN_HOST}
+      ESCARGOT_URL: http://127.0.0.1:8081
+      LINKS_DB: /data/torii.sqlite
+    volumes:
+      - ./settings_local.py:/app/settings_local.py:ro
+      - ./data:/data
+    depends_on: [escargot]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      MSN_HOST: ${MSN_HOST}
+      CADDY_HTTP_PORT: ${CADDY_HTTP_PORT:-80}
+      CADDY_HTTPS_PORT: ${CADDY_HTTPS_PORT:-443}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      # Microsoft's Messenger installers (not in git; tools/fetch_installers.sh), served at /installers/.
+      - ./installers:/srv/installers:ro
+
+volumes:
+  caddy-data:

@@ -1,0 +1,313 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+{#- Torii Today: MSN.com's own home page of 15 August 2005 (Classic Blue), its markup and stylesheet
+    (assets/msn/today.css, Microsoft's, from the Internet Archive), with Torii in it. Same ids and classes as theirs,
+    so their CSS lays it out, in Messenger's built-in Internet Explorer as it did then. -#}
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Torii Today</title>
+<link rel="shortcut icon" href="{{ public_url }}/assets/msn/favicon.ico" />
+<link rel="stylesheet" type="text/css" href="{{ public_url }}/assets/msn/today.css?v=1" />
+<base target="_blank" />
+<style type="text/css">
+	/* Ours, on top of MSN's: the search tabs switch without their script, and pictures that aren't 145x170. */
+	#infopane1 img { width: 145px; height: 145px; }
+	#smallpicNB img, #alsoonmsn img, #entertainment img { width: 70px; height: 70px; }
+	#shopping img { width: 50px; height: 50px; }
+	#Interactive .spot { padding: 6px 8px 8px 5px; }
+	#Interactive .spot img { width: 40px; height: 40px; border: 1px solid #aacbee; display: inline; margin: 0 2px 2px 0; }
+	#Interactive .who li { padding-bottom: 1px; }
+	#money table { width: 100%; }
+	/* Long words (addresses, map titles) wrap inside their boxes instead of running out. */
+	#content1, #content2, #sitenav { word-wrap: break-word; overflow-wrap: anywhere; }
+	#header1 .float1, #header3 .float1 { padding-left: 3px; }
+</style>
+</head>
+<body>
+<script type="text/javascript">
+// Messenger's tab asks for this same page but is only ~260px wide: send it to the one-column version.
+(function () {
+	var w = document.documentElement.clientWidth || document.body.clientWidth;
+	if (w && w < 600 && location.search.indexOf("full") < 0) location.replace("{{ public_url }}/today/tab");
+})();
+</script>
+<div id="container">
+
+<div id="header1"><div class="banner">
+	<div class="float1"><a href="{{ public_url }}/">Torii Messenger</a></div>
+	<div class="align2"><a href="{{ public_url }}/download">{{ _('Download Torii Messenger') }}</a></div>
+</div></div>
+
+<div id="header3"><div class="banner">
+	<div class="float1"><ul class="type4">
+		<li class="nosep"><span class="thclassic">Torii Today</span>&nbsp; {{ today }}:</li>
+		<li class="last">{% if online_count %}<span class="thclassic">{{ _('%(n)s on Messenger now', n=online_count) }}</span>{% else %}{{ _('Quiet on Messenger right now') }}{% endif %}</li>
+	</ul></div>
+	<div id="tasks"><ul class="type5 align2"><li><a href="{{ osu_url }}">{{ _('Go to Torii') }}</a></li></ul></div>
+</div></div>
+
+<div id="header2" class="clr1"><div class="banner">
+	<h1 class="float1"><a href="{{ osu_url }}"><img src="{{ public_url }}/assets/msn/msft94.gif" alt="MSN" width="118" height="35" style="border:0" /></a></h1>
+	<form id="sf" class="sa1" action="{{ public_url }}/today/player" method="get">
+		<div id="st"><span id="cat">{{ _('Select a Category:') }}</span><ul>
+			<li class="first"><a id="sa1" class="sel" href="{{ osu_url }}/rankings/osu/performance" onclick="return tab(1)"><em></em>{{ _('Players') }}</a></li>
+			<li><a id="sa2" class="non" href="{{ osu_url }}/beatmapsets" onclick="return tab(2)"><em></em>{{ _('Beatmaps') }}</a></li>
+			<li><a id="sa3" class="non" href="{{ osu_url }}/community/forums" onclick="return tab(3)"><em></em>{{ _('Forums') }}</a></li>
+			<li><a id="sa4" class="non" href="{{ osu_url }}/wiki" onclick="return tab(4)"><em></em>{{ _('Wiki') }}</a></li>
+		</ul></div>
+		<input type="hidden" id="sm" name="mode" value="user" /><div id="ss"><span id="sw" class="slabel"><label id="sl" for="sh">{{ _('Find a Player:') }}</label></span><span id="sht"><input type="text" class="searchtext" id="sh" name="u" maxlength="150" size="35" value="" /></span><span class="sbox"><input class="search" type="submit" value="{{ _('Search') }}" /></span></div>
+	</form>
+</div></div>
+
+<div id="page" class="banner">
+	<div id="sitenav">
+		<div class="first"><h4>Torii</h4><ul class="type3">
+			<li><a href="{{ osu_url }}">{{ _('Home') }}</a></li>
+			<li><a href="{{ osu_url }}/home/news">{{ _('News') }}</a></li>
+			<li><a href="{{ osu_url }}/beatmapsets">{{ _('Beatmaps') }}</a></li>
+			<li><a href="{{ osu_url }}/rankings/osu/performance">{{ _('Rankings') }}</a></li>
+			<li><a href="{{ osu_url }}/home/download">{{ _('Download osu!') }}</a></li>
+		</ul></div>
+		<div><h4>{{ _('Community') }}</h4><ul class="type3">
+			<li><a href="{{ osu_url }}/community/forums">{{ _('Forums') }}</a></li>
+			<li><a href="{{ osu_url }}/community/chat">{{ _('Chat') }}</a></li>
+			<li><a href="{{ osu_url }}/wiki">{{ _('Wiki') }}</a></li>
+		</ul></div>
+		<div><h4>Messenger</h4><ul class="type3">
+			<li><a href="{{ public_url }}/account">{{ _('My account') }}</a></li>
+			<li><em><a href="{{ public_url }}/account">{{ _('NEW! - Import friends') }}</a></em></li>
+			<li><a href="{{ public_url }}/download">{{ _('Download') }}</a></li>
+			<li><a href="{{ public_url }}/">{{ _('Who\'s online') }}</a></li>
+			<li><a href="{{ public_url }}/help">{{ _('Help') }}</a></li>
+		</ul></div>
+		<div><h4>{{ _('Fun &amp; Games') }}</h4><ul class="type3">
+			<li><a href="{{ osu_url }}/multiplayer/rooms">{{ _('Multiplayer') }}</a></li>
+			<li><a href="{{ osu_url }}/rankings/osu/country">{{ _('Countries') }}</a></li>
+		</ul></div>
+		<div class="first"><ul class="type3">
+			<li><a href="{{ public_url }}/terms">{{ _('Terms of use') }}</a></li>
+			<li><a href="{{ public_url }}/report">{{ _('Report abuse') }}</a></li>
+		</ul></div>
+	</div>
+
+	<div>
+	<div id="content1">
+		<div id="date"><a href="{{ osu_url }}">{{ today }}</a></div>
+
+		<div id="infopane" class="cat"><div id="infopanetop"><div class="mod box1">
+			{% if maps %}{% set m = maps[0] %}
+			<div id="infopane1" class="mod cell1 size1"><div>
+				<a href="{{ osu_url }}/beatmapsets/{{ m.id }}"><img src="{{ m.square or m.cover }}" alt="{{ m.artist }} - {{ m.title }}" width="145" height="145" /></a>
+				<div><a href="{{ osu_url }}/beatmapsets/{{ m.id }}"><strong>{{ _('Just ranked: %(title)s', title=m.title) }}</strong></a></div>
+			</div></div>
+			{% endif %}
+			<div class="cell2 offset1">
+				<div id="iptoday" class="news"><h3>{{ _('TODAY ON TORII') }}</h3><ul>
+					{% if maps %}<li><a href="{{ osu_url }}/beatmapsets/{{ maps[0].id }}">{{ _('%(artist)s - %(title)s, mapped by %(creator)s', artist=maps[0].artist, title=maps[0].title, creator=maps[0].creator) }}</a></li>{% endif %}
+					{% if players %}<li><a href="{{ osu_url }}/users/{{ players[0].id }}">{{ _('%(name)s is #1 with %(pp)spp', name=players[0].username, pp=players[0].pp) }}</a></li>{% endif %}
+					{% if stats.playing %}<li><a href="{{ osu_url }}/rankings/osu/performance">{{ _('%(n)s player is playing right now', n=stats.playing) if stats.playing == 1 else _('%(n)s players are playing right now', n=stats.playing) }}</a></li>{% endif %}
+					<li><a href="{{ public_url }}/account">{{ _('Import your osu! friends into Messenger') }}</a></li>
+				</ul></div>
+				<div id="iphighlights" class="news"><h3>{{ _('HIGHLIGHTS') }}</h3><ul>
+					<li><a href="{{ public_url }}/account">{{ _('Show the map you\'re playing as your "now playing" line') }}</a></li>
+					<li><a href="{{ public_url }}/">{{ _('Add banchobot<wbr />@%(domain)s and type !help', domain=msn_domain) }}</a></li>
+				</ul></div>
+			</div>
+		</div></div>
+
+		<div class="cell1 size2">
+			{% if world %}
+			<div id="msnbc" class="mod"><h3><a href="https://www.bbc.co.uk/news/world">{{ _('NEWS BY BBC') }}</a></h3><ul>
+				{% for n in world[:4] %}<li><a href="{{ n.link }}">{{ n.title }}</a></li>{% endfor %}
+			</ul></div>
+			{% endif %}
+			<div id="msnbc2" class="mod"{% if world %} style="margin-top:8px"{% endif %}><h3><a href="{% if news %}{{ osu_url }}/home/news{% else %}{{ osu_url }}/beatmapsets{% endif %}">{% if news %}{{ _('TORII NEWS') }}{% else %}{{ _('NEWLY RANKED') }}{% endif %}</a></h3><ul>
+				{% if news %}
+					{% for n in news[:3] %}<li><a href="{{ osu_url }}/home/news/{{ n.slug }}">{{ n.title }}</a></li>{% endfor %}
+				{% else %}
+					{% for m in maps[1:4] %}<li><a href="{{ osu_url }}/beatmapsets/{{ m.id }}">{{ m.title }}</a></li>{% endfor %}
+				{% endif %}
+			</ul></div>
+		</div>
+		{% if players %}
+		<div id="infopane4" class="mod cell2 offset2"><div id="smallpicNB">
+			<a href="{{ osu_url }}/users/{{ players[0].id }}"><img src="{{ players[0].avatar }}" alt="{{ players[0].username }}" width="70" height="70" /></a>
+			<div><a href="{{ osu_url }}/users/{{ players[0].id }}"><strong>{{ _('%(name)s leads', name=players[0].username) }}</strong></a></div>
+			<div><a href="{{ osu_url }}/users/{{ players[0].id }}">{{ _('#1 on Torii with %(pp)spp', pp=players[0].pp) }}</a></div>
+		</div></div>
+		{% endif %}
+		</div>
+
+		<div id="alsoonmsn" class="cat"><div class="box1">
+			<div class="clr7"><h2><a href="{{ osu_url }}/beatmapsets">{{ _('ALSO ON TORII') }}</a></h2></div>
+			<div class="mod">
+				{% if maps|length > 1 %}<span class="cell1 size3"><a href="{{ osu_url }}/beatmapsets/{{ maps[1].id }}"><img src="{{ maps[1].square or maps[1].cover }}" alt="" width="70" height="70" /></a></span>{% endif %}
+				<ul class="type6 cell2 offset3">
+					{% for m in maps[1:6] %}<li{% if loop.first %} class="first"{% endif %}><a href="{{ osu_url }}/beatmapsets/{{ m.id }}">{% if loop.first %}<strong>{{ m.artist }} - {{ m.title }}</strong>{% else %}{{ m.artist }} - {{ m.title }}{% endif %}</a></li>{% endfor %}
+				</ul>
+			</div>
+		</div></div>
+
+		{% if plays %}
+		<div id="plays" class="cat"><div class="box1">
+			<div class="clr7"><h2><a href="{{ public_url }}/today/plays">{{ _('TOP PLAYS THIS WEEK') }}</a></h2></div>
+			<div class="mod">
+				{% if plays[0].cover %}<span class="cell1 size3"><a href="{{ osu_url }}/b/{{ plays[0].beatmap_id }}"><img src="{{ plays[0].cover }}" alt="" width="70" height="70" /></a></span>{% endif %}
+				<ul class="type6 cell2{% if plays[0].cover %} offset3{% endif %}">
+					{% for p in plays %}<li{% if loop.first %} class="first"{% endif %}><a href="{{ osu_url }}/users/{{ p.user_id }}">{% if loop.first %}<strong>{{ p.username }}: {{ p.pp }}pp</strong>{% else %}{{ p.username }}: {{ p.pp }}pp{% endif %}</a> on <a href="{{ osu_url }}/b/{{ p.beatmap_id }}">{{ p.title }}</a>{% if p.mods %} +{{ p.mods }}{% endif %} ({{ p.rank }})</li>{% endfor %}
+				</ul>
+			</div>
+		</div></div>
+		{% endif %}
+
+		{% if people %}
+		<div id="entertainment" class="cat"><div class="box1">
+			<div class="clr7"><h2><a href="{{ public_url }}/">{{ _('ON MESSENGER NOW') }}</a></h2></div>
+			<div class="mod">
+				<span class="cell1 size3"><a href="{{ osu_url }}/users/{{ people[0].osu_id }}"><img src="{{ people[0].avatar_url or (osu_url ~ '/images/layout/avatar-guest.png') }}" alt="" width="70" height="70" /></a></span>
+				<ul class="type6 cell2 offset3">
+					{% for p in people[:5] %}<li{% if loop.first %} class="first"{% endif %}><a href="{{ osu_url }}/users/{{ p.osu_id }}">{% if loop.first %}<strong>{{ p.username }} is {{ p.status|lower }}</strong>{% else %}{{ p.username }} ({{ p.status }}){% endif %}</a></li>{% endfor %}
+				</ul>
+			</div>
+		</div></div>
+		{% endif %}
+
+		<div id="local" class="cat"><div class="box1">
+			<div class="clr7"><h2><a href="{{ osu_url }}/rankings/osu/performance">{{ _('LOOK UP A PLAYER') }}</a></h2></div>
+			<div class="mod">
+				<form id="ziplookup" action="{{ public_url }}/today/player" method="get"><div>
+					<p>{{ _('See anyone\'s profile, plays and best scores ...') }}</p>
+					<label for="textzip">{{ _('Enter a player name:') }}</label><input type="text" name="u" size="16" maxlength="32" id="textzip" /><input type="submit" value="{{ _('Go') }}" />
+				</div></form>
+			</div>
+		</div></div>
+
+		<div id="msnservices" class="cat"><div class="box1">
+			<div class="clr7"><h2><a href="{{ osu_url }}">{{ _('TORII SERVICES') }}</a></h2></div>
+			<div class="clr3">
+				<div class="mod cell1 size1"><ul>
+					<li><a href="{{ osu_url }}">Torii</a></li>
+				</ul></div>
+				<div class="mod cell2 offset1 clr3"><ul>
+					<li><a href="{{ public_url }}/">Torii Messenger</a></li>
+					<li><a href="{{ osu_url }}/home/download">{{ _('Download osu!') }}</a></li>
+				</ul></div>
+			</div>
+		</div></div>
+	</div>
+
+	<div id="content2">
+		<div class="align1"><ul class="type1">
+			<li class="first"><a href="{{ osu_url }}"><strong>TORII</strong></a></li>
+			<li><a href="{{ public_url }}/"><strong>{{ _('MESSENGER') }}</strong></a></li>
+			<li><a href="{{ public_url }}/account"><strong>{{ _('MY ACCOUNT') }}</strong></a></li>
+		</ul></div>
+		<div id="advertisements" class="cat align1"><a href="{{ public_url }}/report">{{ _('Report abuse') }}</a></div>
+
+		<div id="Interactive" class="cat"><div class="box1">
+			<div class="clr7"><h2>{{ _('SPOTLIGHT') }}</h2></div>
+			{% if maps %}{% set m = maps[0] %}
+			<div id="imm_r" class="panel"><a href="{{ osu_url }}/beatmapsets/{{ m.id }}"><img src="{{ m.cover }}" alt="{{ m.artist }} - {{ m.title }}" width="309" height="108" /></a></div>
+			{% endif %}
+			<div class="spot">
+				<strong>{{ _('Who\'s on Messenger?') }}</strong><br />
+				{% for p in people[:14] %}<a href="{{ osu_url }}/users/{{ p.osu_id }}" title="{{ p.username }} ({{ p.status }})"><img src="{{ p.avatar_url or (osu_url ~ '/images/layout/avatar-guest.png') }}" alt="{{ p.username }}" width="40" height="40" /></a>{% else %}<span>{{ _('Nobody yet. Be the first to say hi!') }}</span>{% endfor %}
+			</div>
+		</div></div>
+
+		<div id="weather" class="cat"><div class="box1">
+			<div class="clr7"><h2>{{ _('WEATHER') }}</h2></div>
+			{% if wx %}
+			<div class="mod"><table summary="{{ _('Weather in %(place)s.', place=wx.place.name) }}" cellspacing="0">
+				<tr class="line2"><td colspan="2"><strong>{{ wx.place.name }}{% if wx.place.country %}, {{ wx.place.country }}{% endif %}</strong><br />{{ wx.words }}</td><td>{% if wx.icon %}<img src="{{ public_url }}/assets/msn/wx/{{ wx.icon }}.gif" alt="{{ wx.words }}" width="35" height="21" style="border:0" />{% endif %}</td><td class="currency"><strong style="font-size:130%">{{ wx.now }}&deg;C</strong></td></tr>
+				{% for d in wx.days %}<tr{% if not loop.last %} class="line2"{% endif %}><td>{{ d.day }}</td><td>{{ d.words }}</td><td>{% if d.icon %}<img src="{{ public_url }}/assets/msn/wx/{{ d.icon }}.gif" alt="" width="35" height="21" style="border:0" />{% endif %}</td><td class="currency">{{ d.high }}&deg; <sub>{{ d.low }}&deg;</sub></td></tr>{% endfor %}
+			</table></div>
+			{% else %}
+			<div class="mod"><p>{{ _("We couldn't find the weather for %(city)s.", city=city) }}</p></div>
+			{% endif %}
+			<div class="mod line1"><form action="{{ public_url }}/today/weather" method="get" target="_self"><div>
+				<label for="textcity" style="display:inline">{{ _('Change city:') }}</label> <input type="text" name="city" id="textcity" size="14" maxlength="60" /><input type="submit" value="{{ _('Go') }}" />
+			</div></form><sub>{{ _('Forecast by Open-Meteo') }}</sub></div>
+		</div></div>
+
+		<div id="money" class="cat"><div class="box1">
+			<div class="clr7"><h2><a href="{{ osu_url }}/rankings/osu/performance">{{ _('TORII NOW') }}</a></h2></div>
+			<div class="mod float1"><table summary="{{ _('Who is on Torii right now.') }}">
+				<tr class="line2"><td class="symbol"><a href="{{ osu_url }}">In osu!</a></td><td class="currency">{{ stats.in_game }}</td><td class="currency">{% if stats.playing %}<span class="up">{{ _('+ %(n)s playing', n=stats.playing) }}</span>{% else %}<span>{{ _('none playing') }}</span>{% endif %}</td></tr>
+				<tr><td class="symbol"><a href="{{ public_url }}/">Messenger</a></td><td class="currency">{{ online_count }}</td><td class="currency">{% if newest %}<span class="up">{{ _('+ %(n)s new', n=newest|length) }}</span>{% endif %}</td></tr>
+			</table></div>
+			<div class="mod"><form id="getquote" action="{{ public_url }}/today/player" method="get"><div>
+				<label for="textsymbol">{{ _('Get Player:') }}</label><input type="text" name="u" id="textsymbol" size="4" maxlength="32" /><input type="submit" value="{{ _('Go') }}" />
+			</div></form><sub>{{ _('%(n)s Messenger accounts', n=total) }}</sub></div>
+			{% if newest %}
+			<div class="mod line1"><h3>{{ _('Say hi to the newest') }}</h3><ul>
+				{% for r in newest %}<li><a href="{{ osu_url }}/users/{{ r.osu_id }}">{{ r.osu_username }}</a> <cite>{{ r.address }}</cite></li>{% endfor %}
+			</ul></div>
+			{% endif %}
+			<div class="mod clr4 line1"><div class="sponsor">
+				<p><span>Messenger:</span><a href="{{ public_url }}/download">{{ _('Download') }},</a><a href="{{ public_url }}/account">{{ _('My account') }},</a><a href="{{ public_url }}/terms">{{ _('Terms') }}</a></p>
+			</div></div>
+		</div></div>
+
+		{% if maps|length > 6 %}
+		<div id="shopping" class="cat"><div class="box1">
+			<div class="clr7"><h2><a href="{{ osu_url }}/beatmapsets">{{ _('BEATMAPS') }}</a></h2></div>
+			<div class="mod clr3">
+				<span class="cell1 size6"><a href="{{ osu_url }}/beatmapsets/{{ maps[6].id }}"><img src="{{ maps[6].square or maps[6].cover }}" alt="" width="50" height="50" /></a><span><a href="{{ osu_url }}/beatmapsets/{{ maps[6].id }}">{{ _('Fresh maps') }}</a></span></span>
+				<ul class="type6 cell2 offset6">
+					{% for m in maps[6:10] %}<li><a href="{{ osu_url }}/beatmapsets/{{ m.id }}">{{ _('%(title)s by %(creator)s', title=m.title, creator=m.creator) }}</a></li>{% endfor %}
+				</ul>
+			</div>
+		</div></div>
+		{% endif %}
+
+		<div id="searches" class="cat"><div class="box1">
+			<div class="clr7"><h2><a href="{{ osu_url }}/rankings/osu/performance">{{ _('TOP PLAYERS') }}</a></h2></div>
+			<div class="mod cell1 size1"><h3>{{ _('Top 5 by pp') }}</h3><ol>
+				{% for p in players[:5] %}<li><a href="{{ osu_url }}/users/{{ p.id }}">{{ p.username }}</a></li>{% endfor %}
+			</ol></div>
+			<div class="mod cell2 offset1"><h3>{{ _('Up next') }}</h3><ul>
+				{% for p in players[5:10] %}<li><a href="{{ osu_url }}/users/{{ p.id }}">{{ p.username }}</a></li>{% endfor %}
+			</ul></div>
+		</div></div>
+	</div>
+	</div>
+</div>
+
+<div id="footer1" class="clr2"><div class="banner align1">
+	<form class="searchform" action="{{ public_url }}/today/player" method="get"><div>
+		<label for="searchfooter">{{ _('Find a Player:') }}</label><input type="text" class="searchtext" id="searchfooter" name="u" maxlength="32" size="35" value="" /><input class="search" type="submit" value="{{ _('Search') }}" />
+	</div></form>
+</div></div>
+<div id="footer2" class="banner">
+	<div id="legal" class="float1"><ul class="type2">
+		<li class="first">&copy;{{ year }} Torii</li>
+		<li><a href="{{ public_url }}/terms">{{ _('Terms of use') }}</a></li>
+		<li>{{ _('MSN look &copy;2005 Microsoft, not affiliated') }}</li>
+	</ul></div>
+	<div id="support"><ul class="type1 align2">
+		<li class="first"><a href="{{ public_url }}/report">{{ _('Report abuse') }}</a></li>
+		<li><a href="{{ public_url }}/help">{{ _('Help') }}</a></li>
+	</ul></div>
+</div>
+
+</div>
+<script type="text/javascript">
+// MSN's category tabs: which one is picked sets where the search box goes.
+var tabs = [null,
+	['{{ public_url }}/today/player', 'u', {{ _('Find a Player:')|tojson }}, 'user'],
+	['{{ osu_url }}/beatmapsets', 'q', {{ _('Search Beatmaps:')|tojson }}, ''],
+	['{{ osu_url }}/home/search', 'query', {{ _('Search Forums:')|tojson }}, 'forum_post'],
+	['{{ osu_url }}/home/search', 'query', {{ _('Search the Wiki:')|tojson }}, 'wiki_page']];
+function tab(n) {
+	var f = document.getElementById('sf');
+	f.className = 'sa' + n;
+	for (var i = 1; i < tabs.length; i++) document.getElementById('sa' + i).className = i == n ? 'sel' : 'non';
+	f.action = tabs[n][0];
+	document.getElementById('sh').name = tabs[n][1];
+	document.getElementById('sl').innerHTML = tabs[n][2];
+	var m = document.getElementById('sm'); m.value = tabs[n][3]; m.disabled = !tabs[n][3];
+	return false;
+}
+</script>
+</body>
+</html>

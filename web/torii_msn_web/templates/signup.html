@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{% block title %}{{ _('Get your MSN address') }} · Torii Messenger{% endblock %}
+{% block content %}
+{% call msn.section(_('Get your MSN address')) %}
+	<p class="muted">{{ _('Signed in as <b>%(name)s</b> on Torii. Pick your address and a Messenger password.', name = session.username) }}</p>
+
+	{% if error %}<p class="alert">{{ _(error) }}</p>{% endif %}
+
+	<form method="post" action="/account/signup" class="form">
+		<input type="hidden" name="csrf" value="{{ csrf }}">
+
+		<label class="field">
+			<span class="field__label">{{ _('Your address') }}</span>
+			<span class="address">
+				<input name="name" value="{{ suggestion }}" required minlength="3" maxlength="32" pattern="[a-z0-9._\-]+" autocomplete="off" autocapitalize="none" spellcheck="false">
+				<span class="address__domain">@{{ msn_domain }}</span>
+			</span>
+			<span class="field__hint">{{ _("This is how people add you. It can't be changed later.") }}</span>
+		</label>
+
+		<label class="field">
+			<span class="field__label">{{ _('Messenger password') }}</span>
+			<input type="password" name="password" required minlength="{{ password_min }}" maxlength="{{ password_max }}" autocomplete="new-password">
+			<span class="field__hint">{{ _("%(min)s–%(max)s characters. Use a new one, <b>not</b> your Torii password: old Messenger doesn't store passwords safely.", min = password_min, max = password_max) }}</span>
+		</label>
+
+		<label class="field">
+			<span class="field__label">{{ _('Password again') }}</span>
+			<input type="password" name="confirm" required minlength="{{ password_min }}" maxlength="{{ password_max }}" autocomplete="new-password">
+		</label>
+
+		<label class="check">
+			<input type="checkbox" name="show_on_profile" value="1" {% if show_on_profile is not defined or show_on_profile %}checked{% endif %}>
+			<span>{{ _('Show my MSN address on my Torii profile') }}</span>
+		</label>
+
+		<button class="button" type="submit">{{ _('Create my MSN address') }}</button>
+	</form>
+{% endcall %}
+{% endblock %}

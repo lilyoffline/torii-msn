@@ -1,0 +1,14 @@
+diff --git a/run_all.py b/run_all.py
+index b303a59..e835a9f 100644
+--- a/run_all.py
++++ b/run_all.py
+@@ -26,6 +26,9 @@ def main(*, devmode: bool = False) -> None:
+ 	if settings.ENABLE_FRONT_MSN:
+ 		import front.msn
+ 		front.msn.register(loop, backend, http_app)
++		# Torii: who's online, for the msn.shikkesora.com site (127.0.0.1 only; Caddy keeps /_torii/ private).
++		import front.torii_online
++		front.torii_online.register(http_app, backend)
+ 	if settings.ENABLE_FRONT_YMSG:
+ 		import front.ymsg
+ 		front.ymsg.register(loop, backend, http_app, devmode = devmode)

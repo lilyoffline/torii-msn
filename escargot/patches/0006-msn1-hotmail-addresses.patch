@@ -1,0 +1,12 @@
+--- a/front/msn/msnp_ns.py
++++ b/front/msn/msnp_ns.py
+@@ -167,6 +167,9 @@
+ 					self.send_reply(Err.AuthFail, trid)
+ 					self.close()
+ 					return
++				# MSN Messenger 1 only signs in as name@hotmail.com: that's name@TORII_MSN_DOMAIN here (Torii).
++				if email.lower().endswith('@hotmail.com') and backend.user_service.msn_get_md5_salt(email) is None:
++					email = email.rsplit('@', 1)[0] + '@TORII_MSN_DOMAIN'
+ 				salt = backend.user_service.msn_get_md5_salt(email)
+ 				if salt is None:
+ 					# Account is not enabled for login via MD5; send `USR S` with Unix time as salt simply to

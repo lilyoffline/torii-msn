@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{% block title %}{{ _('Help') }} · Torii Messenger{% endblock %}
+{% block content %}
+<table class="newcontent" cellspacing="0" width="100%">
+	<tr>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_l.gif" width="12"></td>
+		<td class="topbg" width="367" height="82">{{ _('Torii Messenger Help') }}</td>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_r.gif" width="12"></td>
+		<td width="1"><img height="101" alt="" src="/assets/msn/head_dotties.gif" width="1"></td>
+		<td class="headside" valign="middle" align="center">
+			<img src="/assets/msn/NewToIM.png" width="32" height="32" alt="">
+			<div class="headsub">{{ _('Answers to what people ask most') }}</div>
+		</td>
+	</tr>
+	<tr><td height="9" colspan="5"></td></tr>
+</table>
+
+{% call msn.section(_('Getting started')) %}
+	<p><b>{{ _('How do I get an address?') }}</b><br>
+	{{ _('<a href="/">Sign in with your Torii account</a> on this site and pick a name: you get <b>name@%(domain)s</b> and choose a Messenger password there.', domain=msn_domain) }}</p>
+	<p><b>{{ _('Which Messenger should I use?') }}</b><br>
+	{{ _('<a href="/download">Torii Messenger Setup</a> installs MSN Messenger 7.5 (the classic) or Windows Live Messenger 2009 and connects it to Torii. Already have one? Setup connects that instead. Every version from MSN 1 to 2009 is on the <a href="/download">download page</a>.') }}</p>
+	<p><b>{{ _('It says my password is wrong.') }}</b><br>
+	{{ _('Use your <b>Messenger</b> password, the one you set on this site, not your Torii password. Forgot it? Set a new one on <a href="/account">your account</a>.') }}</p>
+	<p><b>{{ _('MSN Messenger 1 wants a @hotmail.com address.') }}</b><br>
+	{{ _("Type just your name and let it add @hotmail.com: you're signed in as your @%(domain)s address.", domain=msn_domain) }}</p>
+{% endcall %}
+
+{% call msn.section(_('Contacts and BanchoBot')) %}
+	<p><b>{{ _('How do I add my osu! friends?') }}</b><br>
+	{{ _('On <a href="/account">your account</a>, click <b>Import my osu! friends</b>: your Torii friends who have Messenger are added to your list.') }}</p>
+	<p><b>{{ _('What can BanchoBot do?') }}</b><br>
+	{{ _('Add <b>banchobot@%(domain)s</b> and send it:', domain=msn_domain) }}</p>
+	<table cellspacing="0" class="funemo">
+		<tr><td><code>!stats</code></td><td>{{ _("your rank, pp and accuracy (or someone else's: <code>!stats name</code>)") }}</td></tr>
+		<tr><td><code>!recent</code></td><td>{{ _('your last play (both work for someone else too: <code>!recent name</code>)') }}</td></tr>
+		<tr><td><code>!best</code></td><td>{{ _('your top play') }}</td></tr>
+		<tr><td><code>!best rx</code></td><td>{{ _('the same on Relax (<code>rx</code>) or Autopilot (<code>ap</code>); with another mode too: <code>!stats taiko rx</code>') }}</td></tr>
+		<tr><td><code>!online</code></td><td>{{ _("who's on Torii right now") }}</td></tr>
+		<tr><td><code>!help</code></td><td>{{ _('everything else it knows') }}</td></tr>
+	</table>
+	<p>{{ _('It can also tell you when a friend starts playing, sets a new top play, or takes one of your #1s: turn those on in <a href="/account">your account</a>.') }}</p>
+	<p><b>{{ _("Can my contacts see what I'm playing?") }}</b><br>
+	{{ _("Yes: while you're in osu!, your \"now playing\" line shows the map. Turn it off on <a href=\"/account\">your account</a>.") }}</p>
+{% endcall %}
+
+{% call msn.section(_('Pictures, games and files')) %}
+	<p><b>{{ _('How do I use my Torii avatar?') }}</b><br>
+	{{ _('Windows Live Messenger 8.5 and newer pick it up by themselves. In older ones, save it from <a href="/account">your account</a>, then click your picture in Messenger, <b>Browse&hellip;</b> and pick the file. There are more on <a href="/fun">Fun &amp; Games</a>.') }}</p>
+	<p><b>{{ _('A game, file or wink never starts.') }}</b><br>
+	{{ _('These go straight between your Messengers. Some school or work networks block that while chat still works: try again at home or on another network.') }}</p>
+{% endcall %}
+
+{% call msn.section(_('Something wrong?')) %}
+	<p><b>{{ _("I can't sign in at all.") }}</b><br>
+	{{ _("Check that Setup (or the patcher) has connected your Messenger, and that your Torii account isn't restricted: a restricted account's Messenger is off until the restriction ends.") }}</p>
+	<p><b>{{ _('Someone is bothering me.') }}</b><br>
+	{{ _('Right-click them in Messenger and choose <b>Block</b>. To report them, see <a href="/report">Report abuse</a>.') }}</p>
+	<p>{{ _('Still stuck? Ask in <a href="%(url)s/community/forums">the Torii forums</a> or message a moderator.', url=osu_url) }}</p>
+{% endcall %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{#- Signing in to the site: with the MSN address and Messenger password (works from Windows XP's and 7's old browsers
+    too), or with Torii (the only way to get an address). Tables, as the rest: Internet Explorer 6 lays them out. -#}
+{% block title %}{{ _('Sign in') }} · Torii Messenger{% endblock %}
+{% block content %}
+{% call msn.section(_('Sign in to Torii Messenger')) %}
+	{% if error %}<p class="alert">{{ _(error) }}</p>{% endif %}
+	<table class="signin" cellspacing="0" width="100%"><tr>
+		<td class="signin__box" valign="top">
+			<div class="signin__h">{{ _('With your Messenger address') }}</div>
+			<form method="post" action="/auth/msn" class="form">
+				<input type="hidden" name="token" value="{{ token }}">
+				<input type="hidden" name="next" value="{{ next }}">
+				<label class="field">
+					<span class="field__label">{{ _('E-mail address') }}</span>
+					<input name="address" value="{{ address }}" size="28" maxlength="80" autocomplete="username" autocapitalize="none" spellcheck="false">
+					<span class="field__hint">{{ _('Your MSN address, like <b>name@%(domain)s</b>. The name alone is enough.', domain = msn_domain) }}</span>
+				</label>
+				<label class="field">
+					<span class="field__label">{{ _('Password') }}</span>
+					<input type="password" name="password" size="28" maxlength="64" autocomplete="current-password">
+					<span class="field__hint">{{ _('Your Messenger password, not your Torii one.') }}</span>
+				</label>
+				<input class="button" type="submit" value="{{ _('Sign in') }}">
+			</form>
+			{% if not oauth_ok %}<p class="small muted signin__note">{{ _("This browser can't open our encrypted pages, so this one isn't encrypted: sign in on networks you trust, as with old Messenger itself.") }}</p>{% endif %}
+		</td>
+		<td class="signin__or" valign="middle" align="center">{{ _('or') }}</td>
+		<td class="signin__box" valign="top">
+			<div class="signin__h">{{ _('With your Torii account') }}</div>
+			{% if oauth_ok %}
+				<p>{{ _("New here? Signing in with Torii is how you get your MSN address. It's also how you change a Messenger password you forgot.") }}</p>
+				{{ msn.button('/auth/torii' ~ ('?next=' ~ next|urlencode if next else ''), _('Sign in with Torii')) }}
+			{% else %}
+				<p>{{ _("Signing in with Torii needs a newer browser than this one. To get an address, sign in with Torii once on a newer computer or browser; after that, your Messenger address works here.") }}</p>
+			{% endif %}
+		</td>
+	</tr></table>
+{% endcall %}
+{% endblock %}

@@ -1,0 +1,94 @@
+{#- The boxes of messenger.msn.com in 2005, as they built them: tables with Microsoft's corner images
+    (assets/msn). Use: {% import '_msn.html' as msn %} and {% call msn.section('Title') %}...{% endcall %}. -#}
+
+{# The orange box with the rounded orange title bar ("Features" on their home page). #}
+{% macro section(title, id='') -%}
+<table class="stbl"{% if id %} id="{{ id }}"{% endif %} cellspacing="0" width="100%">
+	<tr><td colspan="3" height="9"></td></tr>
+	<tr>
+		<td class="sbo" valign="top" width="12"><img height="28" alt="" src="/assets/msn/sect_head_l.gif" width="12" border="0"></td>
+		<td class="sbo">{{ title }}</td>
+		<td class="sbo" valign="top" width="12"><img height="28" alt="" src="/assets/msn/sect_head_r.gif" width="12" border="0"></td>
+	</tr>
+	<tr>
+		<td valign="top" width="12"><img height="100" alt="" src="/assets/msn/orange_fadeline.gif" width="1" border="0"></td>
+		<td valign="top" class="secbody">{{ caller() }}</td>
+		<td></td>
+	</tr>
+</table>
+{%- endmacro %}
+
+{# The solid orange "Get Started" box: dark orange title, white words on orange. #}
+{% macro getstarted(title, footer='') -%}
+<table class="hbo" cellspacing="0" width="100%">
+	<tr>
+		<td class="hpm" valign="top" width="12"><img height="28" alt="" src="/assets/msn/main_top_noborder_l.gif" width="12"></td>
+		<td class="hpmbg" height="12"><span class="hh">{{ title }}</span></td>
+		<td class="hpm" valign="top" width="12"><img height="28" alt="" src="/assets/msn/main_top_noborder_r.gif" width="12"></td>
+	</tr>
+	<tr><td></td><td class="hbobody">{{ caller() }}</td><td></td></tr>
+	<tr>
+		<td><img height="24" alt="" src="/assets/msn/main_bot_l.gif" width="12" border="0"></td>
+		<td class="hpbbg"><span class="lnk">{{ footer|safe }}</span></td>
+		<td><img height="24" alt="" src="/assets/msn/main_bot_r.gif" width="12" border="0"></td>
+	</tr>
+</table>
+{%- endmacro %}
+
+{# The pale blue box on the right ("New to MSN Messenger?"). #}
+{% macro bluebox(title) -%}
+<table cellspacing="0" width="100%" class="bluebox">
+	<tr>
+		<td class="hbbg" valign="top" width="12"><img height="28" alt="" src="/assets/msn/blue_top_l.gif" width="12"></td>
+		<td class="hbb"><span class="hh">{{ title }}</span></td>
+		<td class="hbbg" valign="top" width="12"><img height="28" alt="" src="/assets/msn/blue_top_r.gif" width="12"></td>
+	</tr>
+	<tr>
+		<td valign="top"><img alt="" src="/assets/msn/blue_fadeline.gif"></td>
+		<td valign="top" class="bluebody">{{ caller() }}</td>
+		<td></td>
+	</tr>
+</table>
+{%- endmacro %}
+
+{# One line with the blue arrow pill. #}
+{% macro pill(href, label) -%}
+<tr><td valign="top" nowrap width="23"><img height="17" alt="" src="/assets/msn/arrow_pill_r.gif" width="21"></td><td width="100%"><a href="{{ href }}">{{ label }}</a></td></tr>
+{%- endmacro %}
+
+{# Their big blue "Download Now!" button. #}
+{% macro button(href, label) -%}
+<table cellspacing="0" class="bigbtn"><tr>
+	<td><a href="{{ href }}"><img height="26" alt="" src="/assets/msn/but_end_l.gif" width="25" border="0"></a></td>
+	<td class="dldbg"><a href="{{ href }}"><span class="DL"><nobr>{{ label }}</nobr></span></a></td>
+	<td><a href="{{ href }}"><img height="26" alt="" src="/assets/msn/but_end_r.gif" width="25" border="0"></a></td>
+</tr></table>
+{%- endmacro %}
+
+{# A feature row: their 32px icon, bold heading, text. #}
+{% macro feature(icon, title) -%}
+<tr>
+	<td class="gpt6" valign="top" width="32"><img alt="" src="{{ icon }}" border="0" width="32" height="32"></td>
+	<td class="gpl12"><div class="sh">{{ title }}</div><div class="gpt6"></div><div>{{ caller() }}</div><div class="gpt6"></div></td>
+</tr>
+{%- endmacro %}
+{% macro rule() %}<tr><td class="oln" colspan="2"><hr></td></tr>{% endmacro %}
+
+{# The client support table (like Escargot's): every Messenger, how far it works here, note numbers. #}
+{% macro client_support(clients, unsupported, notes=True) -%}
+<table cellspacing="0" class="support">
+	{% for c in clients %}
+		<tr>
+			<td class="support__name"><b>{{ c.short }}</b> <span class="greytext">{{ c.build }}</span></td>
+			<td class="support__state support--{{ c.status }}">
+				{%- if c.status == 'works' %}{{ _('Works') }}{% elif c.status == 'signs-in' %}{{ _('Supported') }}{% else %}{{ _('Should work') }}{% endif -%}
+				{%- if notes and c.notes %}<sup>{{ c.notes|join(' ') }}</sup>{% endif -%}
+			</td>
+		</tr>
+	{% endfor %}
+	{% for name in unsupported %}
+		<tr><td class="support__name"><b>{{ name }}</b></td><td class="support__state support--no">{{ _('Not yet') }}</td></tr>
+	{% endfor %}
+</table>
+<div class="support__key greytext">{{ _('<b>Works</b>: tried in Messenger on Torii. <b>Supported</b>: our server signs it in (tested), not tried in the program yet. <b>Should work</b>: not tried yet.') }}</div>
+{%- endmacro %}

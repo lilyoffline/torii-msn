@@ -1,0 +1,37 @@
+diff --git a/front/msn/msnp_ns.py b/front/msn/msnp_ns.py
+index 6977c0e..5722cb8 100644
+--- a/front/msn/msnp_ns.py
++++ b/front/msn/msnp_ns.py
+@@ -641,10 +641,17 @@ class MSNPCtrlNS(MSNPCtrl):
+ 		
+ 		self.send_reply('UUX', trid, 0)
+ 	
+-	def _m_url(self, trid: str, *ignored: str) -> None:
+-		# Torii: the inbox (and a new e-mail's link) is the player's Torii notifications. Messenger posts a sign-in
+-		# form to the second address with the first as where to go; the site's /inbox sends it on.
+-		self.send_reply('URL', trid, '/notifications', 'https://TORII_MSN_DOMAIN/inbox', 2)
++	def _m_url(self, trid: str, *args: str) -> None:
++		# Torii: Messenger's mail links open Torii Hotmail. It posts a sign-in form to the second address with the
++		# first as where to go (rru); the site's /inbox sends it on. COMPOSE (a contact's "Send E-mail", with their
++		# address) opens a new message to them; INBOX, FOLDERS and the rest the Inbox.
++		service = args[0].upper() if args else ''
++		rru = '/mail'
++		if service == 'COMPOSE':
++			rru = '/mail/compose'
++			if len(args) > 1 and re.match(r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+$', args[1]):
++				rru += '?to=' + args[1].lower()
++		self.send_reply('URL', trid, rru, 'https://TORII_MSN_DOMAIN/inbox', 2)
+ 	
+ 	def _m_adg(self, trid: str, name: str, ignored: Optional[str] = None) -> None:
+ 		#>>> ADG 276 New Group
+@@ -2603,8 +2610,8 @@ Content-Type: text/x-msmsgsinitialemailnotification; charset=UTF-8
+ 
+ Inbox-Unread: {unread}
+ Folders-Unread: 0
+-Inbox-URL: /notifications
+-Folders-URL: /notifications
++Inbox-URL: /mail
++Folders-URL: /mail
+ Post-URL: https://TORII_MSN_DOMAIN/inbox
+ 
+ '''

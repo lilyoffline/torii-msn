@@ -1,0 +1,179 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+{#- Torii Today for the tab inside Messenger's own window (about 240px across): MSN.com's 2005 Classic Blue pieces
+    (the logo, the green search box, blue-headed boxes with grey square bullets) stacked in one column that fits
+    any width. Messenger's built-in Internet Explorer, IE7 mode: tables and plain CSS only. -#}
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Torii Today</title>
+<link rel="shortcut icon" href="{{ public_url }}/assets/msn/favicon.ico" />
+<base target="_blank" />
+<style type="text/css">
+	body { margin: 0; padding: 0; background: #fff; color: #666; font: 11px Tahoma, sans-serif; word-wrap: break-word; overflow-x: hidden; }
+	a { color: #064d9f; text-decoration: none; }
+	a:hover { text-decoration: underline; }
+	h2 { margin: 0; padding: 2px 6px; background: #014e82; color: #fff; font: bold 11px Tahoma, sans-serif; text-transform: uppercase; }
+	h2 a { color: #fff; }
+	h3 { margin: 4px 0 1px 0; font: bold 11px Tahoma, sans-serif; color: #666; }
+	ul { list-style: none; margin: 0; padding: 0; }
+	ul li { background: url({{ public_url }}/assets/msn/666.gif) no-repeat 2px 6px; padding: 1px 0 1px 9px; }
+	ol { margin: 0 0 0 20px; padding: 0; }
+	img { border: 0; }
+	.mast { background: #014e82; padding: 5px 6px 4px 4px; }
+	.mast td { color: #fff; vertical-align: bottom; }
+	.mast .day { color: #d1e2fe; font: 10px Verdana, sans-serif; text-align: right; }
+	.brand { color: #fff; font: bold 16px "Trebuchet MS", Tahoma, sans-serif; padding-left: 2px; }
+	.bar { background: #d1e2fe; color: #064d9d; padding: 2px 6px; font: 10px Verdana, sans-serif; }
+	.bar b { color: #008800; }
+	.search { background: #014e82; padding: 0 6px 6px 6px; }
+	.search label { display: block; color: #fff; font-weight: bold; padding-bottom: 2px; }
+	.search table { width: 100%; }
+	.searchtext { width: 100%; border: 1px solid #94de17; height: 18px; font: 11px Tahoma, sans-serif; padding: 0 2px; }
+	.searchgo { background: #54b81a; border: 1px solid #94de17; color: #fff; font: bold 11px Tahoma, sans-serif; height: 20px; padding: 0 5px; margin-left: 3px; cursor: pointer; }
+	.page { padding: 6px; }
+	.box { border: 1px solid #aacbee; margin-bottom: 8px; }
+	.boxb { padding: 4px 6px 5px 5px; }
+	.hero { margin-bottom: 8px; }
+	.hero img { display: block; width: 100%; border: 1px solid #aacbee; }
+	.hero strong { display: block; margin-top: 3px; font-size: 12px; }
+	.hero span { color: #666; }
+	.stats { width: 100%; border-collapse: collapse; }
+	.stats td { padding: 2px 0; border-bottom: 1px solid #aacbee; }
+	.stats tr.last td { border-bottom: 0; }
+	.stats .n { text-align: right; padding-right: 4px; color: #333; }
+	.up { color: #090; }
+	.who td { padding: 1px 4px 1px 0; vertical-align: middle; }
+	.who img { width: 24px; height: 24px; border: 1px solid #aacbee; display: block; }
+	.blue { background: #d1e2fe; }
+	.foot { border-top: 1px solid #aacbee; padding: 4px 6px 8px 6px; font: 10px Verdana, sans-serif; color: #999; }
+</style>
+</head>
+<body>
+
+<div class="mast"><table cellspacing="0" cellpadding="0" width="100%"><tr>
+	<td nowrap="nowrap"><a href="{{ osu_url }}"><img src="{{ public_url }}/assets/msn/msft94.gif" alt="MSN" width="118" height="35" style="vertical-align:bottom" /></a><span class="brand">{% block brand %}{{ _('Today') }}{% endblock %}</span></td>
+	<td class="day">{{ today }}</td>
+</tr></table></div>
+
+<form class="search" action="{{ public_url }}/today/player" method="get">
+	<label for="u">{{ _('Find a Player:') }}</label>
+	<table cellspacing="0" cellpadding="0"><tr>
+		<td width="100%"><input type="text" class="searchtext" id="u" name="u" maxlength="32" /></td>
+		<td><input class="searchgo" type="submit" value="{{ _('Search') }}" /></td>
+	</tr></table>
+</form>
+<div class="bar">{% if online_count %}{{ _('<b>%(n)s</b> on Messenger now', n=online_count) }}{% else %}{{ _('Quiet on Messenger right now') }}{% endif %}{% if stats.in_game %} &middot; {{ _('<b>%(n)s</b> in osu!', n=stats.in_game) }}{% endif %}</div>
+
+<div class="page">
+{% block page %}
+	{% if maps %}{% set m = maps[0] %}
+	<div class="hero">
+		<a href="{{ osu_url }}/beatmapsets/{{ m.id }}"><img src="{{ m.cover }}" alt="" /></a>
+		<a href="{{ osu_url }}/beatmapsets/{{ m.id }}"><strong>{{ _('Just ranked: %(title)s', title=m.title) }}</strong></a>
+		<span>{{ _('%(artist)s, mapped by %(creator)s', artist=m.artist, creator=m.creator) }}</span>
+	</div>
+	{% endif %}
+
+	<div class="box">
+		<h2>{{ _('Today on Torii') }}</h2>
+		<div class="boxb"><ul>
+			{% if players %}<li><a href="{{ osu_url }}/users/{{ players[0].id }}">{{ _('%(name)s is #1 with %(pp)spp', name=players[0].username, pp=players[0].pp) }}</a></li>{% endif %}
+			{% if stats.playing %}<li><a href="{{ osu_url }}/rankings/osu/performance">{{ _('%(n)s player is playing right now', n=stats.playing) if stats.playing == 1 else _('%(n)s players are playing right now', n=stats.playing) }}</a></li>{% endif %}
+			<li><a href="{{ public_url }}/account">{{ _('Import your osu! friends') }}</a></li>
+			<li><a href="{{ public_url }}/">{{ _('Add banchobot<wbr />@%(domain)s and type !help', domain=msn_domain) }}</a></li>
+		</ul></div>
+	</div>
+
+	{% if world %}
+	<div class="box">
+		<h2><a href="https://www.bbc.co.uk/news/world">{{ _('News by BBC') }}</a></h2>
+		<div class="boxb"><ul>
+			{% for n in world[:4] %}<li><a href="{{ n.link }}">{{ n.title }}</a></li>{% endfor %}
+		</ul></div>
+	</div>
+	{% endif %}
+
+	<div class="box">
+		<h2>{{ _('Weather') }}</h2>
+		<div class="boxb">
+			{% if wx %}
+				{% if wx.icon %}<img src="{{ public_url }}/assets/msn/wx/{{ wx.icon }}.gif" alt="" width="35" height="21" style="float:right" />{% endif %}
+				<b>{{ wx.place.name }}</b>: <b style="color:#333">{{ wx.now }}&deg;C</b><br />{{ wx.words }}
+				<table class="stats" cellspacing="0" style="clear:both">
+					{% for d in wx.days %}<tr{% if loop.last %} class="last"{% endif %}><td>{{ d.day }}</td><td>{% if d.icon %}<img src="{{ public_url }}/assets/msn/wx/{{ d.icon }}.gif" alt="{{ d.words }}" title="{{ d.words }}" width="35" height="21" />{% endif %}</td><td class="n">{{ d.high }}&deg; / {{ d.low }}&deg;</td></tr>{% endfor %}
+				</table>
+			{% else %}
+				{{ _("We couldn't find the weather for %(city)s.", city=city) }}
+			{% endif %}
+			<form action="{{ public_url }}/today/weather" method="get" target="_self" style="margin-top:4px">
+				<input type="hidden" name="tab" value="1" />
+				<table cellspacing="0" cellpadding="0" width="100%"><tr>
+					<td width="100%"><input type="text" class="searchtext" name="city" maxlength="60" title="{{ _('Change city') }}" /></td>
+					<td><input class="searchgo" type="submit" value="{{ _('City') }}" /></td>
+				</tr></table>
+			</form>
+		</div>
+	</div>
+
+	<div class="box">
+		<h2><a href="{% if news %}{{ osu_url }}/home/news{% else %}{{ osu_url }}/beatmapsets{% endif %}">{% if news %}{{ _('Torii News') }}{% else %}{{ _('Newly Ranked') }}{% endif %}</a></h2>
+		<div class="boxb"><ul>
+			{% if news %}
+				{% for n in news[:4] %}<li><a href="{{ osu_url }}/home/news/{{ n.slug }}">{{ n.title }}</a></li>{% endfor %}
+			{% else %}
+				{% for m in maps[1:6] %}<li><a href="{{ osu_url }}/beatmapsets/{{ m.id }}">{{ m.artist }} - {{ m.title }}</a></li>{% endfor %}
+			{% endif %}
+		</ul></div>
+	</div>
+
+	<div class="box">
+		<h2><a href="{{ public_url }}/">{{ _('On Messenger Now') }}</a></h2>
+		<div class="boxb">
+			{% if people %}
+				<table class="who" cellspacing="0" cellpadding="0">
+					{% for p in people[:8] %}
+						<tr><td><a href="{{ osu_url }}/users/{{ p.osu_id }}"><img src="{{ p.avatar_url or (osu_url ~ '/images/layout/avatar-guest.png') }}" alt="" /></a></td>
+						<td><a href="{{ osu_url }}/users/{{ p.osu_id }}"><b>{{ p.username }}</b></a> ({{ p.status }})</td></tr>
+					{% endfor %}
+				</table>
+				{% if people|length > 8 %}<a href="{{ public_url }}/">{{ _('and %(n)s more', n=people|length - 8) }} &raquo;</a>{% endif %}
+			{% else %}
+				{{ _('Nobody yet. Be the first to say hi!') }}
+			{% endif %}
+		</div>
+	</div>
+
+	<div class="box">
+		<h2><a href="{{ osu_url }}/rankings/osu/performance">{{ _('Torii Now') }}</a></h2>
+		<div class="boxb blue"><table class="stats" cellspacing="0">
+			<tr><td><a href="{{ osu_url }}">{{ _('In osu!') }}</a></td><td class="n">{{ stats.in_game }}</td><td class="up" nowrap="nowrap">{% if stats.playing %}{{ _('+%(n)s playing', n=stats.playing) }}{% endif %}</td></tr>
+			<tr class="last"><td><a href="{{ public_url }}/">Messenger</a></td><td class="n">{{ online_count }}</td><td class="up" nowrap="nowrap">{% if newest %}{{ _('+%(n)s new', n=newest|length) }}{% endif %}</td></tr>
+		</table></div>
+	</div>
+
+	{% if players %}
+	<div class="box">
+		<h2><a href="{{ osu_url }}/rankings/osu/performance">{{ _('Top Players') }}</a></h2>
+		<div class="boxb"><ol>
+			{% for p in players[:5] %}<li><a href="{{ osu_url }}/users/{{ p.id }}">{{ p.username }}</a> <span>{{ p.pp }}pp</span></li>{% endfor %}
+		</ol></div>
+	</div>
+	{% endif %}
+
+	{% if newest %}
+	<div class="box">
+		<h2>{{ _('Say Hi to the Newest') }}</h2>
+		<div class="boxb"><ul>
+			{% for r in newest %}<li><a href="{{ osu_url }}/users/{{ r.osu_id }}">{{ r.osu_username }}</a></li>{% endfor %}
+		</ul></div>
+	</div>
+	{% endif %}
+{% endblock %}
+</div>
+
+<div class="foot">
+	<a href="{{ public_url }}/today?full=1">{{ _('Full Torii Today') }} &raquo;</a><br />
+	&copy;{{ year }} Torii &middot; <a href="{{ public_url }}/help">{{ _('Help') }}</a> &middot; <a href="{{ public_url }}/terms">{{ _('Terms') }}</a> &middot; <a href="{{ public_url }}/report">{{ _('Report abuse') }}</a>
+</div>
+</body>
+</html>

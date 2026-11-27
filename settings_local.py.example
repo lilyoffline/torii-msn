@@ -1,0 +1,10 @@
+# Escargot's settings (its settings.py has the rest). Copy to settings_local.py and put the Messenger host
+# (MSN_HOST in .env) in the three places.
+DB = "sqlite:////data/escargot.sqlite"
+STATS_DB = "sqlite:////data/stats.sqlite"
+TARGET_HOST = "msn.shikkesora.com"
+LOGIN_HOST = "msn.shikkesora.com"
+STORAGE_HOST = LOGIN_HOST
+# openssl rand -hex 16
+SYSBOARD_PASS = ""
+SITE_LINK_PASSWORD = ""

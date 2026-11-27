@@ -1,0 +1,224 @@
+/* Torii Messenger: our bits on top of messenger.msn.com's own stylesheet (msn/messenger.css). Pages are in quirks
+   mode like theirs; units are spelled out here anyway. */
+
+body { font-size: 11px; }
+/* Quirks mode: tables don't take the page's font size (their stylesheet sets it table by table). */
+#newright, #newright table, #left table { font-size: 11px; }
+.inline { display: inline; margin: 0; }
+.greytext, .muted { color: #666666; }
+.small { font-size: 10px; }
+.addr { font-size: 10px; color: #666666; word-break: break-all; }
+code, pre { font-family: "Lucida Console", "Courier New", monospace; font-size: 11px; }
+pre { background: #ecf4f9; border: 1px solid #96a9c9; padding: 6px 8px; white-space: pre-wrap; word-break: break-all; }
+
+/* Header: the sign-out button looks like the links beside it. */
+.headbutton { background: none; border: 0; padding: 0 15px; color: #fff; font: 11px Tahoma, Helvetica, sans-serif; cursor: pointer; }
+.headbutton:hover { text-decoration: underline; }
+
+/* Left column */
+.leftbox { background: #fff; border: 1px solid #96a9c9; margin: 0 3px; padding: 4px; font-size: 11px; overflow: hidden; }
+.leftbox img { margin: 0 5px 2px 0; border: 1px solid #96a9c9; }
+.buddyrow { padding: 1px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.buddyrow img { border: 0; margin: 0; vertical-align: -1px; }
+.p1 { font-size: 11px; padding: 4px 6px; margin: 0 3px; text-align: center; word-wrap: break-word; }
+
+/* Home page banner: what was their Flash movie */
+.headside { background: #fff; text-align: center; padding: 4px; }
+.headnum { font: bold 40px "Franklin Gothic Medium", Arial, sans-serif; color: #ec6e20; line-height: 44px; }
+.headnumtext { font: bold 13px Arial, sans-serif; color: #004e82; }
+.headsub { font-size: 10px; color: #666666; margin-top: 4px; }
+
+/* Their boxes (templates/_msn.html) */
+.secbody { padding: 6px 0 8px 0; font-size: 11px; color: #000; }
+.secbody p { margin: 0 0 8px 0; }
+.hbobody { color: #fff; font-size: 11px; }
+.hbobody a { color: #fff; text-decoration: underline; }
+.hbobody b { color: #fff; }
+.hbb .hh { color: #fff; }
+.hbb { color: #fff; padding: 5px 0; }
+.bluebox { margin-bottom: 9px; }
+.bluebody { font-size: 11px; }
+.hbbtbl { width: 100%; }
+.hbbtbl a { color: #004e82; }
+.bigbtn a:hover { text-decoration: none; }
+.bigbtn .DL { color: #fff; }
+.getme { padding: 12px 0 0 8px; }
+.getme__box { background: #fff; color: #000; border: 1px solid #f5b68f; padding: 6px; text-align: center; font-size: 11px; word-break: break-all; }
+.getme__box img { border: 1px solid #96a9c9; margin-bottom: 4px; }
+.lnk { padding-left: 2px; }
+.signoutline { margin-top: 12px; }
+
+/* Who's online, on the home page */
+.people { width: 100%; }
+.people td { padding: 3px 4px 3px 0; font-size: 11px; }
+.people td img[align] { margin: 0 5px 0 0; border: 1px solid #96a9c9; }
+.people td a { color: #000; }
+
+/* Forms */
+.form { margin: 4px 0 0 0; max-width: 420px; }
+.field { display: block; margin-bottom: 8px; }
+.field__label { display: block; font-weight: bold; margin-bottom: 2px; }
+.field__hint { display: block; color: #666666; font-size: 10px; margin-top: 2px; }
+input[type=text], input[type=password], input[type=search], textarea {
+	font: 11px Tahoma, Helvetica, sans-serif; border: 1px solid #7f9db9; padding: 2px 3px; width: 100%; box-sizing: border-box;
+}
+.address { display: table; width: 100%; }
+.address input, .address__domain { display: table-cell; }
+.address__domain { padding: 0 4px; background: #ecf4f9; border: 1px solid #7f9db9; border-left: 0; color: #666666; white-space: nowrap; width: 1%; }
+.check { display: block; margin: 0 0 5px 0; }
+.check input { vertical-align: -2px; margin: 0 4px 0 0; }
+.button, .btn {
+	display: inline-block; font: 11px Tahoma, Helvetica, sans-serif; color: #000; padding: 2px 12px; cursor: pointer; text-decoration: none;
+	border: 1px solid #003c74; border-radius: 3px; background: #f4f3ee; background: linear-gradient(#ffffff, #ece9d8);
+}
+.button:hover, .btn:hover { text-decoration: none; border-color: #e5a33a; }
+.btn--go { font-weight: bold; }
+.linkbutton { background: none; border: 0; padding: 0; color: #004e82; font: 11px Tahoma, Helvetica, sans-serif; cursor: pointer; }
+.linkbutton:hover { text-decoration: underline; }
+.alert { background: #ffffe6; border: 1px solid #c00000; color: #c00000; padding: 5px 7px; margin: 0 0 8px 0; }
+.notice { background: #e7f1fb; border: 1px solid #aabde6; color: #004e82; padding: 5px 7px; margin: 0 0 8px 0; font-weight: bold; }
+
+/* Account */
+.me { margin: 4px 0 8px 0; overflow: hidden; }
+.me img { float: left; width: 56px; height: 56px; border: 1px solid #96a9c9; margin-right: 10px; }
+.me__address { font: bold 14px Arial, Helvetica, sans-serif; color: #004e82; word-break: break-all; }
+.dp { overflow: hidden; }
+.dp img { float: left; width: 96px; height: 96px; border: 1px solid #96a9c9; margin: 0 10px 4px 0; }
+.dp__steps { margin: 0 0 0 112px; padding-left: 16px; }
+.dp__classic { margin: 4px 0 8px; }
+.dp__classic summary { cursor: pointer; color: #004e82; }
+.dp__cat { margin: 6px 0 2px; color: #555; }
+.dp__grid { display: flex; flex-wrap: wrap; gap: 4px; }
+/* Old Internet Explorer has no flex: the tiles sit in a row like letters. */
+.dp__tile { display: inline-block; vertical-align: top; margin: 0 2px 2px 0; *display: inline; zoom: 1; }
+.dp__tile { position: relative; cursor: pointer; }
+.dp__tile input { position: absolute; opacity: 0; }
+.dp__tile img { display: block; width: 48px; height: 48px; float: none; margin: 0; border: 2px solid transparent; }
+.dp__tile input:checked + img { border-color: #3a7bd5; }
+.dp__tile input:focus-visible + img { outline: 2px dotted #004e82; }
+
+/* Download */
+.steps { margin: 0; padding-left: 18px; }
+.steps > li { margin-bottom: 12px; }
+.steps .sh { margin-bottom: 3px; }
+.clients { width: 100%; border-collapse: collapse; margin: 4px 0; }
+.clients th { text-align: left; background: #ec6e20; color: #fff; padding: 3px 5px; font-size: 11px; }
+.clients td { border-bottom: 1px solid #f5b68f; padding: 3px 5px; vertical-align: top; font-size: 11px; }
+.clients td a { word-break: break-word; }
+.tag { font-size: 10px; padding: 0 4px; border: 1px solid #96a9c9; background: #ecf4f9; color: #666666; white-space: nowrap; }
+.tag--ok { border-color: #8bbf6a; background: #eefbe8; color: #2d6b14; }
+
+/* Staff */
+.search { margin-bottom: 8px; max-width: 420px; }
+.search input { width: 300px; }
+.staff-actions form { margin: 0; }
+.staff-actions input[type=text] { width: 140px; }
+.plain-list { list-style: none; margin: 0; padding: 0; }
+.plain-list li { padding: 2px 0; border-bottom: 1px dotted #f5b68f; }
+.arrows { margin: 0; padding-left: 16px; }
+
+/* Staff Center */
+.staffsearch input[name=q] { width: 250px; vertical-align: middle; }
+.staffgo { vertical-align: middle; margin-left: 3px; }
+.staffstats table { background: #fff; color: #000; border: 1px solid #f5b68f; }
+.staffstats td { padding: 2px 5px; font-size: 11px; }
+.staffstats .num { text-align: right; font-weight: bold; color: #004e82; }
+.contactcard { border: 1px solid #96a9c9; background: #ecf4f9; margin: 4px 0 8px 0; }
+.contactcard > tbody > tr > td, .contactcard td { padding: 5px 6px; }
+.contactcard--off { background: #f3f3f3; border-color: #bbbbbb; }
+.dpframe { width: 48px; height: 48px; padding: 2px; background: #fff; border: 1px solid #7f9db9; }
+.dpframe img { display: block; }
+.contactcard--off .dpframe img { opacity: .5; }
+.cc-name { font-size: 12px; margin-bottom: 2px; word-break: break-all; }
+.cc-name img { vertical-align: -1px; }
+.cc-name b { color: #004e82; }
+.cc-name .tag { font-weight: normal; margin-left: 4px; }
+.cc-offline { filter: grayscale(1); opacity: .6; }
+.cc-actions { margin: 0 0 5px 0; }
+.cc-off { margin: 0; padding-top: 5px; border-top: 1px dotted #96a9c9; }
+.cc-off label { font-weight: bold; margin-right: 4px; }
+.cc-off input[name=reason] { width: 210px; }
+.button--warn { color: #c00000; }
+.tag--off { border-color: #e8a48e; background: #fff1ec; color: #8a2a10; }
+.stafflog td { padding: 3px 4px 3px 0; border-bottom: 1px dotted #f5b68f; font-size: 11px; vertical-align: top; }
+.stafflog .when { color: #666666; width: 92px; }
+.wrapanywhere { word-break: break-all; }
+#newright textarea { width: 100%; box-sizing: border-box; font: 11px Tahoma, Helvetica, sans-serif; border: 1px solid #7f9db9; }
+.aboutnote { font-size: 10px; color: #666666; padding: 4px 2px; }
+
+/* Client support table */
+.support { border-collapse: collapse; width: 260px; margin: 2px 0 4px 0; }
+.support td { border: 1px solid #dddddd; padding: 3px 7px; font-size: 12px; }
+.support__name { background: #fff; width: 55%; }
+.support--works { background: #c7e7cf; }
+.support--signs-in { background: #dff0d8; }
+.support--untested { background: #fff4cc; }
+.support--no { background: #f3c6c8; }
+.support sup { font-size: 9px; color: #555; }
+.support__key { font-size: 10px; margin-bottom: 6px; }
+.supportnotes { margin: 0; padding-left: 0; list-style: none; }
+.supportnotes li { margin-bottom: 6px; }
+.supportnotes b { color: #004e82; }
+
+/* Fun & Games */
+.funpics td { text-align: center; padding: 4px 6px 8px 0; font-size: 10px; vertical-align: top; width: 70px; }
+.funpics img { border: 1px solid #96a9c9; margin-bottom: 2px; }
+.funpics a { color: #004e82; }
+.funcat { font: bold 11px Tahoma, Verdana, sans-serif; color: #ec6e20; margin: 10px 0 4px 0; border-bottom: 1px solid #f5b68f; padding-bottom: 2px; }
+.funemo { border-collapse: collapse; margin: 4px 0; }
+.funemo th { text-align: left; background: #ec6e20; color: #fff; padding: 3px 8px; font-size: 11px; }
+.funemo td { padding: 3px 8px; border-bottom: 1px solid #f5b68f; font-size: 11px; }
+
+/* The footer's theme and language pickers (base.html): one line each, white links in 2005's blue footer. */
+.pickers div { padding-top: 2px; }
+.pickers a { color: #ffffff; padding: 0; margin: 0; }
+
+/* Sign-in (signin.html): the address form and Torii side by side, "or" between. */
+.signin__box { width: 47%; padding: 4px 0; }
+.signin__or { width: 6%; color: #999999; font-weight: bold; }
+.signin__h { font: bold 13px Arial, Helvetica, sans-serif; color: #004e82; margin: 0 0 8px 0; }
+.signin input[type=text], .signin input[name=address], .signin input[type=password] { width: 190px; }
+.signin__note { margin-top: 10px; }
+
+/* The account panel (account.html): who you are and the menu on the left, one page on the right. */
+.acct__nav { width: 160px; padding: 2px 12px 0 0; border-right: 1px solid #f5b68f; }
+.acct__main { padding: 2px 0 0 14px; }
+.acct__me { text-align: center; margin: 0 0 10px 0; }
+.acct__me img { border: 1px solid #96a9c9; margin-bottom: 4px; }
+.acct__addr { color: #666666; font-size: 10px; word-wrap: break-word; }
+.acct__menu { list-style: none; margin: 0 0 10px 0; padding: 0; border-top: 1px solid #f5b68f; }
+.acct__menu li { margin: 0; padding: 0; }
+.acct__menu a { display: block; padding: 4px 6px; color: #004e82; border-bottom: 1px solid #f5b68f; }
+.acct__menu a:hover { background: #fff3ea; text-decoration: none; }
+.acct__menu a.on { background: #fde3cf; color: #c4500a; font-weight: bold; }
+.acct__out { margin: 0; padding: 0 6px; }
+.acct__h { font: bold 14px Arial, Helvetica, sans-serif; color: #ec6e20; margin: 0 0 8px 0; }
+.acct__facts { margin: 0 0 10px 0; }
+.acct__facts th { text-align: left; color: #666666; font-weight: normal; padding: 3px 14px 3px 0; vertical-align: top; white-space: nowrap; }
+.acct__facts td { padding: 3px 0; vertical-align: top; }
+.acct__off { color: #c00000; font-weight: bold; }
+.acct__links { margin-top: 6px; }
+
+/* Report Abuse (report.html): numbered steps, as MSN's help forms had them. */
+.report__step { margin: 12px 0 4px; }
+.report__n { display: inline-block; width: 16px; height: 16px; line-height: 16px; text-align: center; background: #336699; color: #ffffff;
+	font-weight: bold; font-size: 10px; margin-right: 3px; }
+.report__body { margin-left: 22px; margin-bottom: 4px; }
+.report__kind { display: block; padding: 1px 0; }
+.report textarea { width: 95%; }
+.report__side { padding-left: 9px; }
+.report .muted { color: #666666; }
+
+/* Messenger Plus!'s gallery (plus_gallery.html, fun.html#plus). */
+.plusbar { overflow: hidden; margin: 0 0 6px 0; }
+.plustabs { float: left; padding-top: 3px; }
+.plussearch { float: right; margin: 0; }
+.pluslist td { padding: 8px 10px 8px 0; border-bottom: 1px solid #f5b68f; }
+.pluslist__pic { width: 124px; }
+.pluslist__pic img { border: 1px solid #96a9c9; }
+.pluslist__name { font: bold 12px Arial, Helvetica, sans-serif; }
+.pluslist__desc { margin: 3px 0; }
+.pluspages { text-align: center; margin-top: 10px; }
+.plusstrip { margin: 6px 0 8px 0; }
+.plusstrip img { border: 1px solid #96a9c9; margin: 0 4px 4px 0; vertical-align: top; }
+.pluslist__pic--script { width: 68px; }

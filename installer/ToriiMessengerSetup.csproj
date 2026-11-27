@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Torii Messenger Setup: installs MSN Messenger 7.5 or Windows Live Messenger 2009 (Microsoft's own installer, from the Internet Archive, checked
+    for Microsoft's signature) or uses the Messenger already installed, and points it at msn.shikkesora.com with
+    Escargot's switcher. .NET Framework 4.8, which Windows 10 and 11 have, so the exe stays small.
+    Build: dotnet build -c Release  ->  bin/Release/net48/ToriiMessengerSetup.exe
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>ToriiMessengerSetup</AssemblyName>
+    <RootNamespace>ToriiMessengerSetup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    
+    <Product>Torii Messenger Setup</Product>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>../web/torii_msn_web/assets/msn/favicon.ico</ApplicationIcon>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <EmbeddedResource Include="..\patcher\escargot.dll" LogicalName="escargot.dll" />
+    <!-- The 2005 look: messenger.msn.com's shark-fin header (the buddies), as on the site. -->
+    <EmbeddedResource Include="..\web\torii_msn_web\assets\msn\sf.gif" LogicalName="sf.gif" />
+    <!-- WLM 2009's contact list on Windows 11 24H2 and newer (esentfix/esent.c, built with esentfix/build.cmd). -->
+    <EmbeddedResource Include="esentfix\esent.dll" LogicalName="esent.dll" />
+    <!-- Microsoft's roots that .NET 4.8's installer chains to (its signature: 2011; its timestamp: 2010), which Windows 7
+         without updates lacks. Exported from Windows' own trusted roots. -->
+    <EmbeddedResource Include="MicRooCerAut_2011-03-22.crt" LogicalName="MicRooCerAut2011.crt" />
+    <EmbeddedResource Include="MicRooCerAut_2010-06-23.crt" LogicalName="MicRooCerAut2010.crt" />
+    <!-- Let's Encrypt's root (letsencrypt.org/certs/isrgrootx1.der), which msn.shikkesora.com's certificate chains to and
+         Windows 7 without updates lacks: Messenger's sign-in there fails with 80048862 without it. -->
+    <EmbeddedResource Include="ISRG_Root_X1.der" LogicalName="ISRGRootX1.crt" />
+  </ItemGroup>
+</Project>

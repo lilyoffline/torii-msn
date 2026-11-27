@@ -1,0 +1,9 @@
+.env
+settings_local.py
+data/
+*-account.txt
+__pycache__/
+*.pyc
+installer/bin/
+installer/obj/
+installers/

@@ -1,0 +1,73 @@
+diff --git a/core/backend.py b/core/backend.py
+--- a/core/backend.py
++++ b/core/backend.py
+@@ -505,15 +505,23 @@
+ 		# Notify relevant `BackendSession`s of status, name, message, media, etc. changes
+ 		while True:
+ 			await asyncio.sleep(0.2)
++			self._handle_worklist_notify()
++	
++	def _handle_worklist_notify(self) -> None:
++		# Torii: each change on its own, so one that fails (a contact signing out mid-send, say) no longer
++		# throws away everyone else's in the same round: their contacts kept seeing an old status.
++		worklist = list(self._worklist_notify)
++		self._worklist_notify.clear()
++		for item in worklist:
+ 			try:
+-				self._handle_worklist_notify()
++				self._handle_notify_one(*item)
+ 			except:
+ 				traceback.print_exc()
+-			self._worklist_notify.clear()
+ 	
+-	def _handle_worklist_notify(self) -> None:
+-		worklist = self._worklist_notify
+-		for bs, sess_id, on_contact_add, old_substatus, updated_phone_info, update_status, update_info_other, for_logout in worklist:
++	def _handle_notify_one(self, bs: 'BackendSession', sess_id: Optional[int], on_contact_add: bool, old_substatus: Substatus,
++		updated_phone_info: Optional[Dict[str, Any]], update_status: bool, update_info_other: bool, for_logout: bool,
++	) -> None:
++		if True:
+ 			user = bs.user
+ 			detail = user.detail
+ 			assert detail is not None
+@@ -527,10 +535,13 @@
+ 					# an `RL` contact on the other users' list (at the very least).
+ 					if ctc_me is None: continue
+ 					if not ctc_me.lists & Lst.FL or _is_blocking(user, ctc.head): continue
+-					bs_other.evt.on_presence_notification(
+-						ctc_me, on_contact_add, old_substatus, sess_id = sess_id, updated_phone_info = updated_phone_info,
+-						update_status = update_status, update_info_other = update_info_other,
+-					)
++					try:
++						bs_other.evt.on_presence_notification(
++							ctc_me, on_contact_add, old_substatus, sess_id = sess_id, updated_phone_info = updated_phone_info,
++							update_status = update_status, update_info_other = update_info_other,
++						)
++					except:
++						traceback.print_exc()
+ 			for groupchat in self.user_service.get_groupchat_batch(user):
+ 				if groupchat.chat_id not in self._cses_by_bs_by_groupchat_id: continue
+ 				if bs not in self._cses_by_bs_by_groupchat_id[groupchat.chat_id]: continue
+@@ -550,14 +561,15 @@
+ 		worklist = self._worklist_notify_self
+ 		while True:
+ 			await asyncio.sleep(0.2)
+-			try:
+-				for bs, old_substatus, update_status, update_info in worklist:
+-					user = bs.user
+-					for bs_other in self._sc.get_sessions_by_user(user):
+-						bs_other.evt.on_presence_self_notification(old_substatus, update_status = update_status, update_info = update_info)
+-			except:
+-				traceback.print_exc()
++			# Torii: as _handle_worklist_notify, one failing session no longer drops the others' updates.
++			items = list(worklist)
+ 			worklist.clear()
++			for bs, old_substatus, update_status, update_info in items:
++				for bs_other in self._sc.get_sessions_by_user(bs.user):
++					try:
++						bs_other.evt.on_presence_self_notification(old_substatus, update_status = update_status, update_info = update_info)
++					except:
++						traceback.print_exc()
+ 
+ class Session(metaclass = ABCMeta):
+ 	__slots__ = ('closed',)

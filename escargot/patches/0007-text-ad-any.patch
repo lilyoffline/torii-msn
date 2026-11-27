@@ -1,0 +1,11 @@
+diff --git a/front/msn/http/other.py b/front/msn/http/other.py
+--- a/front/msn/http/other.py
++++ b/front/msn/http/other.py
+@@ -483,6 +483,3 @@
+ 	if len(textads) > 0:
+-		if len(textads) > 1:
+-			ad = textads[secrets.randbelow((len(textads)-1))]
+-		else:
+-			ad = textads[0]
++		ad = textads[secrets.randbelow(len(textads))]
+ 		with open(TMPL_DIR + '/textad.xml') as fh:

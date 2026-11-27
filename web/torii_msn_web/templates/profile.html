@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{#- Messenger's "View profile" (MSN's 2005 member profile card): who they are on Torii, their osu! numbers and
+    best play. The address only when they show it on their Torii profile. -#}
+{% block title %}{{ card.username }}'s Profile · Torii Messenger{% endblock %}
+{% block content %}
+<table class="newcontent" cellspacing="0" width="100%">
+	<tr>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_l.gif" width="12"></td>
+		<td class="topbg" width="367" height="82">{{ card.username }}{% if card.title %}<div class="headsub">{{ card.title }}</div>{% endif %}</td>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_r.gif" width="12"></td>
+		<td width="1"><img height="101" alt="" src="/assets/msn/head_dotties.gif" width="1"></td>
+		<td class="headside" valign="middle" align="center">
+			<img src="{{ card.avatar or (osu_url ~ '/images/layout/avatar-guest.png') }}" width="64" height="64" alt="" style="border:1px solid #96a9c9">
+			<div class="headsub"><img src="/assets/buddy-{{ 'online' if is_online else 'away' }}.svg" width="12" height="12" alt=""> {{ 'On Messenger now' if is_online else 'Not on Messenger right now' }}</div>
+		</td>
+	</tr>
+	<tr><td height="9" colspan="5"></td></tr>
+</table>
+
+{% call msn.section('General Info') %}
+	<table cellspacing="0" class="funemo" width="100%">
+		<tr><td width="35%"><b>Name</b></td><td>{{ card.username }}</td></tr>
+		{% if card.country %}<tr><td><b>Location</b></td><td>{{ card.country }}</td></tr>{% endif %}
+		{% if link.show_on_profile %}<tr><td><b>Messenger</b></td><td>{{ link.address }}</td></tr>{% endif %}
+		{% if card.joined %}<tr><td><b>Member since</b></td><td>{{ card.joined }}</td></tr>{% endif %}
+	</table>
+{% endcall %}
+
+{% call msn.section('osu! on Torii') %}
+	<table cellspacing="0" class="funemo" width="100%">
+		<tr><td width="35%"><b>Rank</b></td><td>{{ card.rank }}{% if card.country_rank %} ({{ card.country_rank }} in {{ card.country }}){% endif %}</td></tr>
+		<tr><td><b>Performance</b></td><td>{{ card.pp }}pp</td></tr>
+		<tr><td><b>Accuracy</b></td><td>{{ card.accuracy }}</td></tr>
+		<tr><td><b>Play count</b></td><td>{{ card.plays }}{% if card.level %} &middot; level {{ card.level }}{% endif %}</td></tr>
+		{% if card.top %}<tr><td><b>Best play</b></td><td>{% if card.top.beatmap_id %}<a href="{{ osu_url }}/b/{{ card.top.beatmap_id }}">{{ card.top.title }}</a>{% else %}{{ card.top.title }}{% endif %} &middot; {{ card.top.rank }} &middot; {{ card.top.pp }}pp</td></tr>{% endif %}
+	</table>
+	<p><a href="{{ osu_url }}/users/{{ card.id }}"><b>See the full profile on Torii &raquo;</b></a></p>
+{% endcall %}
+{% endblock %}

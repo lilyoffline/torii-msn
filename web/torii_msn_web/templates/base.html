@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+{#- messenger.msn.com as it was in July 2005: their markup, their stylesheet (assets/msn/messenger.css, written for
+    quirks mode, so no doctype URL) and their images, with Torii in it. Our own bits are in assets/style.css.
+    Text is written _('...') for the page's language (i18n.py, locales/). -#}
+<html dir="ltr" lang="{{ lang }}">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>{% block title %}Torii Messenger{% endblock %}</title>
+	<meta name="description" content="{{ _('MSN Messenger, back on Torii. Sign in with your Torii account and chat with old Messenger.') }}">
+	<link rel="shortcut icon" href="/assets/msn/favicon.ico">
+	<link href="/assets/msn/messenger.css?v=1" type="text/css" rel="stylesheet">
+	<link href="/assets/style.css?v=10" type="text/css" rel="stylesheet">
+	{%- if theme == 'live' %}
+	<link href="/assets/live/live.css?v=5" type="text/css" rel="stylesheet">
+	{%- endif %}
+	{%- block head %}{% endblock %}
+</head>
+<body class="theme-{{ theme }}">
+{%- if theme == 'live' %}
+{#- The 2009 theme's header (Windows Live, as download.live.com had it; assets/live). #}
+<div class="live-hd"><div class="live-bar"><div class="live-in">
+	<a class="live-brand" href="/"><img src="/assets/live/messenger-24.png" width="24" height="24" alt="">Messenger</a>
+	<span class="live-nav">
+		<a href="{{ osu_url }}">Torii</a><a href="{{ osu_url }}/beatmapsets">{{ _('Beatmaps') }}</a><a href="{{ osu_url }}/rankings/osu/performance">{{ _('Rankings') }}</a><a href="{{ osu_url }}/community/forums">{{ _('Forums') }}</a><a href="/today">{{ _('Today') }}</a><a href="/">Messenger</a>
+	</span>
+	<span class="live-me">
+		{%- if session.osu_id -%}
+			{{ session.username }}<form method="post" action="/auth/logout" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="headbutton">{{ _('Sign out') }}</button></form>
+		{%- else -%}
+			<a href="/auth/login">{{ _('Sign in') }}</a>
+		{%- endif -%}
+		<a href="/help">{{ _('Help') }}</a>
+	</span>
+	<img class="live-title-icon" src="/assets/live/messenger-48.png" width="48" height="48" alt="">
+	<h1 class="live-title">Torii Messenger</h1>
+	<div class="live-crumb">Torii &rsaquo; Messenger</div>
+</div></div></div>
+{%- else %}
+<!-- Header begin -->
+<div id="Top" style="MARGIN-LEFT: 9px">
+	<span class="nsb7">
+		<a class="nsb7l" href="{{ osu_url }}">{{ _('Torii Home') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="{{ osu_url }}/beatmapsets">{{ _('Beatmaps') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="{{ osu_url }}/rankings/osu/performance">{{ _('Rankings') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="{{ osu_url }}/community/forums">{{ _('Forums') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="/today">{{ _('Today') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="/">Messenger</a>
+	</span>
+</div>
+<table class="sharkfin" cellspacing="0" cellpadding="0" width="771">
+	<tr>
+		<td class="sharkfin-left" rowspan="2"><a href="{{ osu_url }}"><img src="/assets/msn/msft94.gif" alt="MSN" border="0" height="35" width="118"></a></td>
+		<td class="sharkfin-left" valign="bottom" width="*" rowspan="2"><a href="/" style="font-size:24px;font-family:Tahoma,Helvetica,Sans-Serif">Messenger</a></td>
+		<td class="sharkfin-middle" width="113" rowspan="3"><img src="/assets/msn/sf.gif" alt="" border="0" height="44" width="113"></td>
+		<td class="sharkfin-right" width="450">&nbsp;</td>
+		<td height="10"></td>
+	</tr>
+	<tr>
+		<td class="sharkfin-inside" valign="bottom" align="right" width="449" rowspan="2">
+			{%- if session.osu_id -%}
+				<span style="padding: 0 15">{{ _('Signed in as <b>%(name)s</b>', name = session.username) }}</span>|<form method="post" action="/auth/logout" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="headbutton">{{ _('Sign out') }}</button></form>
+			{%- else -%}
+				<a href="/auth/login" style="PADDING-LEFT: 2px">{{ _('Sign in') }}</a>
+			{%- endif -%}
+			|<a href="/help">{{ _('Help') }}</a>
+		</td>
+		<td height="26"></td>
+	</tr>
+	<tr>
+		<td class="sharkfin-leftbottom" colspan="2">&nbsp;</td>
+		<td height="9"></td>
+	</tr>
+</table>
+<!-- Header end -->
+{%- endif %}
+
+{%- block page %}
+<table class="content" cellspacing="0" width="770">
+	<tr>
+		<td id="left" valign="top">
+			<div id="nav">
+				<a class="{% if path == '/' %}active{% else %}open{% endif %}" href="/"><div id="NavHeading">Torii Messenger</div>{{ _('for Windows') }}</a>
+				<a class="{% if path == '/download' %}subactive{% else %}sub{% endif %}" href="/download"><div id="NavHeading"><span class="unlink">- </span>{{ _('Download') }}</div></a>
+				<a class="{% if path.startswith('/account') %}subactive{% else %}sub{% endif %}" href="/account"><div id="NavHeading"><span class="unlink">- </span>{{ _('My Account') }}</div></a>
+				<a class="sub" href="/account?tab=friends"><div id="NavHeading"><span class="unlink">- </span>{{ _('Import Friends') }}</div></a>
+				<a class="{% if path == '/fun' %}subactive{% else %}sub{% endif %}" href="/fun"><div id="NavHeading"><span class="unlink">- </span>{{ _('Fun &amp; Games') }}</div></a>
+				<a class="sub" href="/today"><div id="NavHeading"><span class="unlink">- </span>{{ _('Torii Today') }}</div></a>
+				{% if session.staff %}<a class="{% if path.startswith('/staff') %}subactive{% else %}sub{% endif %}" href="/staff"><div id="NavHeading"><span class="unlink">- </span>{{ _('Staff') }}</div></a>{% endif %}
+				<a href="{{ osu_url }}"><div id="NavHeading">Torii</div>{{ _('osu! on Torii') }}</a>
+				<a href="{{ osu_url }}/home/download"><div id="NavHeading">{{ _('Download osu!') }}</div>osu!lazer</a>
+				<a class="{% if path == '/about' %}active{% endif %}" href="/about"><div id="NavHeading">{{ _('About') }}</div>Torii Messenger</a>
+				<a class="{% if path == '/help' %}active{% endif %}" href="/help"><div id="NavHeading">{{ _('Help') }}</div>{{ _('Questions and answers') }}</a>
+			</div>
+			<div class="gh3"></div>
+			<table cellpadding="0" class="newuser" width="138">
+				<tr>
+					<td valign="top" class="newuserimg"><img src="/assets/msn/NewToIM.png" width="32" height="31" border="0" alt=""></td>
+					<td><a href="{% if me or session.osu_id %}/account{% else %}/auth/login{% endif %}">{% if me %}{{ _('Your Messenger account') }}{% elif session.osu_id %}{{ _('Get your MSN address') }}{% else %}{{ _('Get Started with Torii Messenger') }}{% endif %}</a></td>
+				</tr>
+			</table>
+			<div class="gh6"></div>
+
+			{% if me %}
+				<div class="leftbox">
+					{% if me.avatar_url %}<img src="{{ me.avatar_url }}" alt="" width="40" height="40" align="left">{% endif %}
+					<b>{{ me.osu_username }}</b><br><span class="addr">{{ me.address }}</span>
+					<br clear="all">
+				</div>
+				<div class="gh6"></div>
+			{% endif %}
+
+			<div class="p1">{{ _('Online now (%(count)s)', count = online_count) }}</div>
+			<div class="leftbox">
+				{% for p in people[:12] %}
+					<div class="buddyrow"><img src="/assets/buddy-{% if p.busy %}busy{% elif p.away %}away{% else %}online{% endif %}.svg" alt="{{ p.status }}" width="12" height="12"> <a href="{{ osu_url }}/users/{{ p.osu_id }}">{{ p.username }}</a></div>
+				{% else %}
+					<span class="greytext">{{ _("Nobody's on right now.") }}</span>
+				{% endfor %}
+				{% if people|length > 12 %}<a href="/">{{ _('and %(count)s more&hellip;', count = people|length - 12) }}</a>{% endif %}
+				<div class="greytext" style="margin-top:4px">{% if total == 1 %}{{ _('1 player has an address.') }}{% else %}{{ _('%(count)s players have an address.', count = total) }}{% endif %}</div>
+			</div>
+			<div class="gh6"></div>
+			<div class="p1">{{ _('Add banchobot@%(domain)s and type !help', domain = msn_domain) }}</div>
+		</td>
+		<td id="newright" valign="top">
+			<!-- Content begin -->
+			{% block content %}{% endblock %}
+			<!-- Content end -->
+			<div class="gh24"></div>
+		</td>
+	</tr>
+</table>
+{%- endblock %}
+
+{#- The footer's pickers: the site's look and its language. #}
+{#- Each on its own line (eleven languages don't fit beside the theme), links without the footer links' padding. #}
+{%- macro pickers() -%}
+<div class="pickers">
+	<div>{{ _('Theme:') }} {% if theme == 'live' %}<a href="/theme/2005?next={{ path|urlencode }}">2005</a> &middot; <b>2009</b>{% else %}<b>2005</b> &middot; <a href="/theme/live?next={{ path|urlencode }}">2009</a>{% endif %}</div>
+	<div>{{ _('Language:') }} {% for code, name in languages.items() %}{% if code == lang %}<b>{{ name }}</b>{% else %}<a href="/lang/{{ code }}?next={{ path|urlencode }}" lang="{{ code }}">{{ name }}</a>{% endif %}{% if not loop.last %} &middot; {% endif %}{% endfor %}</div>
+</div>
+{%- endmacro %}
+
+<!-- Footer begin -->
+{%- if theme == 'live' %}
+<div class="live-ft">
+	<a href="/download">{{ _('Download') }}</a><a href="/account">{{ _('My Account') }}</a><a href="/today">{{ _('Torii Today') }}</a><a href="/about">{{ _('About') }}</a><a href="/help">{{ _('Help') }}</a><a href="/report">{{ _('Report Abuse') }}</a><a href="/terms">{{ _('Terms of Use') }}</a>
+	<div style="margin-top:6px">{{ pickers() }}</div>
+	<div style="margin-top:6px">{{ _('Torii Messenger runs Escargot (CC BY-NC 4.0). Messenger and its look &copy;Microsoft; not affiliated with Microsoft.') }}</div>
+</div>
+{%- else %}
+<div style="CLEAR:both; PADDING-RIGHT:22px; PADDING-LEFT:11px; PADDING-BOTTOM:0px;">
+	<div style="PADDING-TOP:3px"><a class="nsft" href="/download">{{ _('Get Torii Messenger for FREE!') }}</a></div>
+	<div class="nsb7" style="PADDING-TOP:3px">
+		<a class="nsb7l" href="{{ osu_url }}">{{ _('Torii Home') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="/download">{{ _('Download') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="/account">{{ _('My Account') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="/today">{{ _('Torii Today') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="/about">{{ _('About') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="/help">{{ _('Help') }}</a><span class="nsb7-nobold">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+		<a class="nsb7l" href="/report">{{ _('Report Abuse') }}</a>
+	</div>
+</div>
+<div class="hairline"></div>
+<div style="PADDING-RIGHT:22px; PADDING-LEFT:11px; PADDING-BOTTOM:4px; PADDING-TOP:3px">
+	<span class="nsf">{{ _('Torii Messenger runs Escargot (CC BY-NC 4.0). Messenger and the MSN look &copy;Microsoft; not affiliated with Microsoft.') }}<a class="nsfl" href="/terms">{{ _('Terms Of Use') }}</a></span>
+	<div class="nsf" style="padding-top:3px">{{ pickers() }}</div>
+</div>
+{%- endif %}
+</body>
+</html>

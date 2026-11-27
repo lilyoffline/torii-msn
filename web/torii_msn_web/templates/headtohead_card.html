@@ -1,0 +1,34 @@
+{#- Torii Head-to-Head's two columns (handle_headtohead_card), fetched by apps/headtohead/index.html. -#}
+{% set a, b = players[0], players[1] %}
+{% macro cell(p) -%}
+	{% if p.hidden %}
+		<div class="pic none">?</div>
+		<div class="name">{{ p.address or 'Someone' }}</div>
+		<div class="sub">doesn't show their Torii profile</div>
+	{% else %}
+		<a href="{{ osu_url }}/users/{{ p.osu_id }}" target="_blank"><img class="pic" src="{{ p.avatar }}" alt=""></a>
+		<div class="name"><a href="{{ osu_url }}/users/{{ p.osu_id }}" target="_blank">{{ p.username }}</a></div>
+		<div class="sub">{{ p.country }}</div>
+	{% endif %}
+{%- endmacro %}
+{% macro row(label, key, fmt, lower_wins=False) -%}
+	{% set x = a[key] if not a.hidden else None %}{% set y = b[key] if not b.hidden else None %}
+	{% set xw = x is not none and y is not none and ((x < y) if lower_wins else (x > y)) %}
+	{% set yw = x is not none and y is not none and ((y < x) if lower_wins else (y > x)) %}
+	<tr>
+		<td class="v{% if xw %} win{% endif %}">{% if x is not none %}{{ fmt.format(x) }}{% else %}&ndash;{% endif %}</td>
+		<td class="k">{{ label }}</td>
+		<td class="v{% if yw %} win{% endif %}">{% if y is not none %}{{ fmt.format(y) }}{% else %}&ndash;{% endif %}</td>
+	</tr>
+{%- endmacro %}
+<table class="faces" cellspacing="0" width="100%"><tr>
+	<td width="45%">{{ cell(a) }}</td><td class="vs">vs</td><td width="45%">{{ cell(b) }}</td>
+</tr></table>
+<table class="stats" cellspacing="0" width="100%">
+	{{ row('Rank', 'rank', '#{:,}', lower_wins=True) }}
+	{{ row('pp', 'pp', '{:,.0f}') }}
+	{{ row('Accuracy', 'accuracy', '{:.2f}%') }}
+	{{ row('Level', 'level', '{}') }}
+	{{ row('Play count', 'plays', '{:,}') }}
+	{{ row('Hours played', 'hours', '{:,}') }}
+</table>

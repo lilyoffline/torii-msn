@@ -1,0 +1,46 @@
+diff --git a/core/backend.py b/core/backend.py
+index 16536a7..20f0f96 100644
+--- a/core/backend.py
++++ b/core/backend.py
+@@ -136,6 +136,8 @@ class Backend:
+ 	) -> Optional['BackendSession']:
+ 		user = self._load_user_record(uuid)
+ 		if user is None: return None
++		# Torii: also stops sign-in tokens made before the account was turned off.
++		if self.user_service.is_disabled(uuid): return None
+ 		bs_others = self._sc.get_sessions_by_user(user)
+ 		if only_once and bs_others:
+ 			return None
+diff --git a/core/user.py b/core/user.py
+index bdebcba..8762266 100644
+--- a/core/user.py
++++ b/core/user.py
+@@ -37,6 +37,7 @@ class UserService:
+ 		with self._conn.session() as sess:
+ 			dbuser = sess.query(DBUser).filter(func.lower(DBUser.email) == email.lower()).one_or_none()
+ 			if dbuser is None: return None
++			if dbuser.get_front_data('torii', 'disabled'): return None
+ 			if not hasher.verify(pwd, dbuser.password): return None
+ 			return dbuser.uuid
+ 	
+@@ -44,6 +45,7 @@ class UserService:
+ 		with self._conn.session() as sess:
+ 			dbuser = sess.query(DBUser).filter(func.lower(DBUser.email) == email.lower()).one_or_none()
+ 			if dbuser is None: return None
++			if dbuser.get_front_data('torii', 'disabled'): return None
+ 			if not hasher_md5.verify_hash(md5_hash, dbuser.get_front_data('msn', 'pw_md5') or ''): return None
+ 			return dbuser.uuid
+ 	
+@@ -67,6 +69,12 @@ class UserService:
+ 			if dbuser is None: return None
+ 			return hasher_md5crypt.extract_hash(dbuser.get_front_data('ymsg', 'pw_md5crypt') or '')
+ 	
++	def is_disabled(self, uuid: str) -> bool:
++		# Torii: accounts the msn.shikkesora.com site turned off (the Torii account is restricted or gone).
++		with self._conn.session() as sess:
++			dbuser = sess.query(DBUser).filter(DBUser.uuid == uuid).one_or_none()
++			return dbuser is None or bool(dbuser.get_front_data('torii', 'disabled'))
++	
+ 	def update_date_login(self, uuid: str) -> None:
+ 		with self._conn.session() as sess:
+ 			sess.query(DBUser).filter(DBUser.uuid == uuid).update({

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{% block title %}{{ _('Get Messenger') }} · Torii Messenger{% endblock %}
+{% block content %}
+{% call msn.getstarted(_('Download Torii Messenger'), _('You need Windows 7 or newer and an address from <a href="/account">your account</a>')) %}
+	<table cellspacing="0" width="100%"><tr>
+		<td valign="top">
+			<div class="gh12"></div>
+			<div>{{ _("Torii Messenger Setup installs <b>MSN Messenger 7.5</b> or <b>Windows Live Messenger 2009</b>, you pick (Microsoft's own installers, from the Internet Archive; Setup checks Microsoft's signature before running anything) and points it at Torii. Already have Messenger? It just sets that one up. Pick the language and go.") }}</div>
+			<div class="gh12"></div>
+			{{ msn.button('/download/ToriiMessengerSetup.exe', _('Download Now!')) }}
+			<div class="gh12"></div>
+			<div>{{ _('Windows may say it "protected your PC", because Setup isn\'t signed: click <b>More info</b>, then <b>Run anyway</b>.') }}</div>
+			<div class="gh12"></div>
+		</td>
+		<td valign="top" width="280" align="right" style="padding-left:10px">
+			<div class="gh12"></div>
+			<a href="/download/ToriiMessengerSetup.exe"><img src="/assets/setup.png" width="268" height="184" alt="Torii Messenger Setup" title="Torii Messenger Setup" style="border:1px solid #96a9c9"></a>
+		</td>
+	</tr></table>
+{% endcall %}
+
+{% call msn.section(_('Client Support')) %}
+	<table cellspacing="0" width="100%"><tr>
+		<td valign="top" width="270">{{ msn.client_support(clients, unsupported) }}</td>
+		<td valign="top" style="padding-left:12px">
+			<div class="sh" style="margin-bottom:6px">{{ _('Notes') }}</div>
+			<ol class="supportnotes">
+				{% for n, text in client_notes.items() %}<li><b>{{ n }}.</b> {{ _(text) }}</li>{% endfor %}
+			</ol>
+		</td>
+	</tr></table>
+{% endcall %}
+
+{% call msn.section(_('Or set it up by hand')) %}
+	<p class="greytext">{{ _('About five minutes, the same thing Setup does.') }}</p>
+	<ol class="steps">
+		<li>
+			<div class="sh">{{ _('Download Messenger') }}</div>
+			<p>{{ _("Microsoft's original installers, kept on our server (copied from the Internet Archive).") }}</p>
+			<table class="clients" cellspacing="0">
+				<tr><th>{{ _('Version') }}</th><th>{{ _('Download') }}</th></tr>
+				{% for c in clients %}
+					<tr>
+						<td nowrap><b>{{ c.name }}</b><br><span class="greytext">{{ c.build }}</span></td>
+						<td>{% if c.also %}
+							<b>1.</b> <a href="{{ installer_base }}{{ c.also | urlencode }}">{{ c.also }}</a> <span class="greytext">({{ c.also_size }})</span>: {{ _("Windows Live's shared parts. Install its <code>crt.msi</code>, <code>Contacts.msi</code> and <code>wlc.msi</code>, in that order.") }}<br>
+							<b>2.</b> <a href="{{ installer_base }}{{ c.file | urlencode }}">{{ c.file }}</a> <span class="greytext">({{ c.size }})</span>: {{ _('then its <code>Messenger.msi</code>.') }}
+						{% else %}<a href="{{ installer_base }}{{ c.file | urlencode }}">{{ c.file }}</a> <span class="greytext">({{ c.size }})</span>{% endif %}</td>
+					</tr>
+				{% endfor %}
+			</table>
+		</li>
+		<li>
+			<div class="sh">{{ _('Install it') }}</div>
+			<p>{{ _('Unzip it and run the installer. For 7.0, run <code>INSTALL_MSN_MESSENGER_NT.EXE</code> (the others are for Windows 98, or bundle extras); for 2009, the four .msi files in the order shown; the rest have one. Untick any toolbar or homepage offers.') }}</p>
+			<p class="greytext">{{ _("If Windows won't install it: right-click the installer, Properties, Compatibility, <i>Windows XP (Service Pack 3)</i>.") }}</p>
+			<p>{{ _("When it's done, <b>close Messenger completely</b>, including the icon by the clock.") }}</p>
+		</li>
+		<li>
+			<div class="sh">{{ _('Point it at Torii') }}</div>
+			<p><a href="/download/torii-msn-patcher.zip"><b>{{ _('Download the patcher') }}</b></a></p>
+			<p>{{ _('Unzip it, open <b>PowerShell as administrator</b> in that folder and run:') }}</p>
+			<pre><code>powershell -ExecutionPolicy Bypass -File .\patch-msn.ps1 "{{ clients[7].path }}"</code></pre>
+			<p class="greytext">{{ _('Change the path if Messenger installed somewhere else. For Windows Live Messenger, use <code>%(wlm)s</code>; for MSN 1 to 4, <code>%(msn1)s</code>.', wlm = clients[9].path, msn1 = clients[0].path) }}</p>
+			<p>{{ _("<b>What does it do?</b> It adds Escargot's switcher (<code>escargot.dll</code>) to Messenger, so when Messenger asks for Microsoft's old servers it reaches <b>%(domain)s</b> instead. Your original <code>msnmsgr.exe</code> (or <code>msmsgs.exe</code>) is kept beside it with <code>.orig</code> on the end; run the same command with <code>-Restore</code> at the end to undo it. Windows Defender may warn about the DLL, since it changes where Messenger connects.", domain = msn_domain) }}</p>
+		</li>
+		<li>
+			<div class="sh">{{ _('Sign in') }}</div>
+			<p>{% if session.osu_id %}{{ _('Start Messenger and sign in with your MSN address from <a href="/account">your account</a> and your <b>Messenger</b> password (not your Torii one). Then add people by their <b>@%(domain)s</b> address.', domain = msn_domain) }}{% else %}{{ _('Start Messenger and sign in with your MSN address and your <b>Messenger</b> password (not your Torii one). Then add people by their <b>@%(domain)s</b> address.', domain = msn_domain) }}{% endif %}</p>
+		</li>
+	</ol>
+{% endcall %}
+{% endblock %}

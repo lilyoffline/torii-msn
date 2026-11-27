@@ -1,0 +1,30 @@
+			<tab>
+				<type>page</type>
+				<contenturl>https://TORII_MSN_DOMAIN/today</contenturl>
+				<hiturl>https://TORII_MSN_DOMAIN/today</hiturl>
+				<image>http://TORII_MSN_DOMAIN/assets/tab-today.png</image>
+				<name>Torii Today</name>
+				<tooltip>Torii Today</tooltip>
+				<siteid>0</siteid>
+				<notificationid>0</notificationid>
+			</tab>
+			<tab>
+				<type>page</type>
+				<contenturl>https://TORII_MSN_DOMAIN/today/plays</contenturl>
+				<hiturl>https://TORII_MSN_DOMAIN/today/plays</hiturl>
+				<image>res:zone</image>
+				<name>Top Plays</name>
+				<tooltip>Top plays and players on Torii</tooltip>
+				<siteid>0</siteid>
+				<notificationid>0</notificationid>
+			</tab>
+			<tab>
+				<type>page</type>
+				<contenturl>https://TORII_MSN_DOMAIN/help/tab</contenturl>
+				<hiturl>https://TORII_MSN_DOMAIN/help</hiturl>
+				<image>http://TORII_MSN_DOMAIN/assets/tab-helpdesk.png</image>
+				<name>Help</name>
+				<tooltip>Torii Messenger Help</tooltip>
+				<siteid>0</siteid>
+				<notificationid>0</notificationid>
+			</tab>

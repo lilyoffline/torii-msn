@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{% block title %}{{ title }} · Torii Messenger{% endblock %}
+{% block content %}
+{% call msn.section(title) %}
+	<p>{{ text }}</p>
+	<p><a class="button" href="/">Back home</a></p>
+{% endcall %}
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{#- The account panel: who you are and a menu on the left, one page of it on the right (?tab=). Plain links and
+    tables, so it works without scripts in Internet Explorer 6 too. -#}
+{% block title %}{{ _('Your account') }} · Torii Messenger{% endblock %}
+{% block content %}
+{% set tabs = [
+	('overview', _('Overview')),
+	('picture', _('Display picture')),
+	('password', _('Password')),
+	('profile', _('Profile and alerts')),
+	('friends', _('Friends')),
+] %}
+{% call msn.section(_('Your account')) %}
+<table class="acct" cellspacing="0" width="100%"><tr>
+<td class="acct__nav" valign="top">
+	<div class="acct__me">
+		<img src="{{ link.avatar_url or (osu_url ~ '/images/layout/avatar-guest.png') }}" alt="" width="64" height="64"><br>
+		<b>{{ link.osu_username }}</b><br>
+		<span class="acct__addr">{{ link.address }}</span>
+	</div>
+	<ul class="acct__menu">
+		{% for key, label in tabs %}
+			<li><a href="/account?tab={{ key }}"{% if tab == key %} class="on"{% endif %}>{{ label }}</a></li>
+		{% endfor %}
+	</ul>
+	<form method="post" action="/auth/logout" class="acct__out">
+		<input type="hidden" name="csrf" value="{{ csrf }}">
+		<input class="linkbutton" type="submit" value="{{ _('Sign out of this site') }}">
+	</form>
+</td>
+<td class="acct__main" valign="top">
+	{% if disabled %}<p class="alert">{{ _('Messenger is turned off for this account because your Torii account is restricted. It turns back on by itself if that changes.') }}</p>{% endif %}
+
+{% if tab == 'overview' %}
+	<div class="acct__h">{{ _('Overview') }}</div>
+	{% if notice == 'created' %}<p class="notice">{{ _('Your MSN address is ready. <a href="/download">Set up Messenger</a> and sign in with it.') }}</p>{% endif %}
+	<table class="acct__facts" cellspacing="0">
+		<tr><th>{{ _('MSN address') }}</th><td><b>{{ link.address }}</b></td></tr>
+		<tr><th>Torii</th><td><a href="{{ osu_url }}/users/{{ link.osu_id }}">{{ link.osu_username }}</a></td></tr>
+		<tr><th>Messenger</th><td>
+			{% if disabled %}<span class="acct__off">{{ _('Turned off') }}</span>
+			{% elif messenger_status %}<img src="/assets/buddy-{% if messenger_status in ('Busy', 'On the phone') %}busy{% elif messenger_status == 'Online' %}online{% else %}away{% endif %}.svg" alt="" width="10" height="10"> {{ _('Signed in') }} ({{ _(messenger_status) }})
+			{% else %}<span class="muted">{{ _('Not signed in right now') }}</span>{% endif %}
+		</td></tr>
+		{% if member_since %}<tr><th>{{ _('Member since') }}</th><td>{{ member_since }}</td></tr>{% endif %}
+		<tr><th>{{ _('Signed in here with') }}</th><td>{% if via_msn %}{{ _('your Messenger address') }}{% else %}{{ _('your Torii account') }}{% endif %}</td></tr>
+	</table>
+	<p class="muted">{{ _('Sign in to Messenger with <b>%(address)s</b> and your Messenger password. Not set up yet? <a href="/download">Here\'s how.</a>', address = link.address) }}</p>
+	<table class="hbbtbl acct__links" cellspacing="0">
+		{{ msn.pill('/download', _('Download Torii Messenger')) }}
+		{{ msn.pill('/account?tab=picture', _('Change your display picture')) }}
+		{{ msn.pill('/account?tab=password', _('Change your Messenger password')) }}
+		{{ msn.pill('/fun', _('Get emoticons and display pictures')) }}
+	</table>
+
+{% elif tab == 'picture' %}
+	<div class="acct__h">{{ _('Display picture') }}</div>
+	{% if notice == 'picture' %}<p class="notice">{{ _('Saved. Sign out of Messenger and back in to see it. Messenger 2009 that already has a picture keeps its own: change it in Messenger there (click your picture, then Browse…).') }}</p>{% endif %}
+	<div class="dp">
+		<img src="/storage/usertile/{{ link.msn_uuid }}/static?v={{ link.dp_hash or 'none' }}" alt="" width="96" height="96" onerror="this.style.visibility='hidden'">
+		<div>
+			<p>{{ _('<b>Windows Live Messenger 8.5 and newer</b> take their picture from here when you sign in. Pick which one:') }}</p>
+			<form method="post" action="/account/picture" class="form">
+				<input type="hidden" name="csrf" value="{{ csrf }}">
+				<label class="check">
+					<input type="radio" name="picture" value="avatar" {% if picture == 'avatar' %}checked{% endif %}>
+					<span>{{ _("My Torii avatar <span class=\"muted\">(osu!'s guest picture until you upload one)</span>") }}</span>
+				</label>
+				<label class="check">
+					<input type="radio" name="picture" value="messenger" {% if picture == 'messenger' %}checked{% endif %}>
+					<span>{{ _('The picture I set in Messenger <span class="muted">(the site leaves it alone)</span>') }}</span>
+				</label>
+				{% if classic.tiles %}
+				<details class="dp__classic" {% if picture.startswith('msn/') %}open{% endif %}>
+					<summary>{{ _('A classic MSN picture') }}</summary>
+					{% for cat in classic.tiles %}
+						<p class="small dp__cat">{{ _(cat.title) }}</p>
+						<div class="dp__grid">
+						{% for d in cat.files %}{% set value = 'msn/' ~ cat.key ~ '/' ~ d.file %}
+							<label class="dp__tile" title="{{ d.name }}">
+								<input type="radio" name="picture" value="{{ value }}" {% if picture == value %}checked{% endif %}>
+								<img src="/assets/fun/msn/tiles/{{ cat.key }}/{{ d.file }}" alt="{{ d.name }}" width="48" height="48" loading="lazy">
+							</label>
+						{% endfor %}
+						</div>
+					{% endfor %}
+				</details>
+				{% endif %}
+				<input class="button button--plain" type="submit" value="{{ _('Use this picture') }}">
+			</form>
+			<p>{{ _('<b>MSN Messenger 7.x</b> picks its own picture, so set it there:') }}</p>
+			<ol class="dp__steps">
+				<li><a class="button button--plain" href="/account/display-picture.png">{{ _('Download your avatar for Messenger') }}</a></li>
+				<li>{{ _('In Messenger, click your picture (top left), then <b>Browse…</b> and pick the file you downloaded.') }}</li>
+			</ol>
+		</div>
+	</div>
+
+{% elif tab == 'password' %}
+	<div class="acct__h">{{ _('Change Messenger password') }}</div>
+	{% if notice == 'password' %}<p class="notice">{{ _('Password changed. Use the new one next time you sign in to Messenger.') }}</p>{% endif %}
+	{% if password_error %}<p class="alert">{{ _(password_error) }}</p>{% endif %}
+	<p class="muted">{{ _('This is the password for Messenger and for signing in here with your address. Your Torii password stays as it is.') }}</p>
+	<form method="post" action="/account/password" class="form">
+		<input type="hidden" name="csrf" value="{{ csrf }}">
+		{% if via_msn %}
+		<label class="field">
+			<span class="field__label">{{ _('Current password') }}</span>
+			<input type="password" name="current" required maxlength="64" autocomplete="current-password">
+		</label>
+		{% endif %}
+		<label class="field">
+			<span class="field__label">{{ _('New password') }}</span>
+			<input type="password" name="password" required minlength="{{ password_min }}" maxlength="{{ password_max }}" autocomplete="new-password">
+			<span class="field__hint">{{ _('%(min)s–%(max)s characters, not your Torii password.', min = password_min, max = password_max) }}</span>
+		</label>
+		<label class="field">
+			<span class="field__label">{{ _('Again') }}</span>
+			<input type="password" name="confirm" required minlength="{{ password_min }}" maxlength="{{ password_max }}" autocomplete="new-password">
+		</label>
+		<input class="button" type="submit" value="{{ _('Change password') }}">
+	</form>
+	{% if via_msn %}<p class="small muted">{{ _('Forgot it? Sign out, sign in with Torii instead, and you can set a new one here without the old one.') }}</p>{% endif %}
+
+{% elif tab == 'profile' %}
+	<div class="acct__h">{{ _('Profile and alerts') }}</div>
+	{% if notice == 'profile' %}<p class="notice">{{ _('Saved.') }}</p>{% endif %}
+	<form method="post" action="/account/profile" class="form">
+		<input type="hidden" name="csrf" value="{{ csrf }}">
+		<label class="check">
+			<input type="checkbox" name="show_on_profile" value="1" {% if link.show_on_profile %}checked{% endif %}>
+			<span>{{ _('Show my MSN address on my Torii profile') }}</span>
+		</label>
+		<label class="check">
+			<input type="checkbox" name="now_playing" value="1" {% if link.now_playing %}checked{% endif %}>
+			<span>{{ _('Show the map I\'m playing in osu! as my Messenger "now playing" line <span class="muted">(contacts on Messenger 7.5 or newer see it)</span>') }}</span>
+		</label>
+		<p class="small" style="margin: 6px 0 0">{{ _("<b>BanchoBot alerts</b> <span class=\"muted\">(add <b>banchobot@%(domain)s</b> in Messenger; it only writes while you're online)</span>", domain = msn_domain) }}</p>
+		<label class="check">
+			<input type="checkbox" name="alert_playing" value="1" {% if link.alert_playing %}checked{% endif %}>
+			<span>{{ _('When one of my contacts starts playing osu!') }}</span>
+		</label>
+		<label class="check">
+			<input type="checkbox" name="alert_top" value="1" {% if link.alert_top %}checked{% endif %}>
+			<span>{{ _('When I set a new top play') }}</span>
+		</label>
+		<label class="check">
+			<input type="checkbox" name="alert_firsts" value="1" {% if link.alert_firsts %}checked{% endif %}>
+			<span>{{ _('When someone takes one of my #1s') }}</span>
+		</label>
+		<input class="button button--plain" type="submit" value="{{ _('Save') }}">
+	</form>
+
+{% elif tab == 'friends' %}
+	<div class="acct__h">{{ _('Friends') }}</div>
+	{% if notice == 'imported' %}
+		<p class="notice">
+			{% if imported.added %}{{ _("Added %(count)s to your Messenger contacts. They'll each be asked to add you back. Sign out of Messenger and back in to see them.", count = imported.added) }}{% else %}{{ _('No new contacts to add.') }}{% endif %}
+			{% if imported.already %}{{ _('%(count)s already on your list.', count = imported.already) }}{% endif %}
+			{% if imported.without %}{{ _("%(count)s without an address yet.", count = imported.without) }}{% endif %}
+		</p>
+	{% endif %}
+	{% if notice == 'import-failed' %}<p class="alert">{{ _("Couldn't import your friends just now. Please try again in a moment.") }}</p>{% endif %}
+	<p>{{ _('Add your Torii friends who have an MSN address to your Messenger contacts. Torii asks once if the site may read your friends list.') }}</p>
+	{% if oauth_ok %}
+		<a class="btn btn--go" href="/auth/login?for=friends">{{ _('Import my osu! friends') }}</a>
+	{% else %}
+		<p class="muted">{{ _('Importing goes through Torii, which needs a newer browser than this one.') }}</p>
+	{% endif %}
+{% endif %}
+</td>
+</tr></table>
+{% endcall %}
+{% endblock %}

@@ -1,0 +1,17 @@
+diff --git a/front/msn/http/other.py b/front/msn/http/other.py
+index 9a16226..72ed37a 100644
+--- a/front/msn/http/other.py
++++ b/front/msn/http/other.py
+@@ -417,6 +417,12 @@ async def handle_oim(req: web.Request) -> web.Response:
+ 			bs, recipient_uuid, oim_run_id, host, oim_body_normal, True, from_friendly = friendlyname_str,
+ 			from_friendly_charset = friendly_charset, headers = oim_headers, oim_proxy = oim_proxy_string,
+ 		)
++		# Torii: the site passes it on to the player in osu! too, when they're playing (front/torii_online.py).
++		try:
++			from front.torii_online import relay_oim
++			relay_oim(bs.user.uuid, recipient_uuid, oim_body_normal)
++		except Exception:
++			pass
+ 	except:
+ 		return render(req, 'msn:oim/Fault.invalidcontent.xml', {
+ 			'owsns': owsns,

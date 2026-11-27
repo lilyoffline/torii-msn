@@ -1,0 +1,79 @@
+# HTTP and HTTPS for the Messenger host (MSN_HOST in .env). Messenger itself (sign-in pages, the address book, MSN
+# Today) and the site share the host: the site's paths go to the site, everything else to Escargot.
+#
+# Plain HTTP is served too, not only redirected: Messenger loads tab icons, What's New and Plus! uploads over plain
+# HTTP, and Windows XP's and 7's old browsers can't do today's HTTPS.
+{
+	http_port {$CADDY_HTTP_PORT:80}
+	https_port {$CADDY_HTTPS_PORT:443}
+	auto_https disable_redirects
+	admin localhost:2020
+}
+
+# The routes, for both schemes. args[0]: the scheme the browser used ("http" or "https"), passed on to the site as
+# X-Torii-Scheme so its cookies aren't Secure-only over plain HTTP.
+(routes) {
+	# What clients ask for (docker compose logs caddy). Caddy leaves out Authorization and Cookie headers' values,
+	# which is where Messenger's sign-in sends the password.
+	log {
+		output stdout
+	}
+
+	# Escargot's hooks are for the site only.
+	handle /_torii/* {
+		respond 404
+	}
+
+	# Microsoft's Messenger installers, the download page's and Setup's (./installers, tools/fetch_installers.sh).
+	handle /installers/* {
+		root * /srv
+		file_server
+	}
+
+	# The site. "/" only for GET: some clients POST to "/" (Escargot's).
+	@site_root {
+		path /
+		method GET HEAD
+	}
+	@site path /AppDirectory/* /activities/* /esnd/* /theme/* /lang/* /fun /fun/* /about /account /account/* /download /download/* /auth/* /assets/* /torii-api/* /staff /staff/* /today /today/* /help /help/* /inbox /terms /report /profile /profile/*
+
+	handle @site_root {
+		import site {args[0]}
+	}
+	handle @site {
+		import site {args[0]}
+	}
+
+	# Everything else is Messenger itself.
+	handle {
+		reverse_proxy 127.0.0.1:8081
+	}
+}
+
+(site) {
+	reverse_proxy 127.0.0.1:8090 {
+		header_up X-Torii-Scheme {args[0]}
+	}
+}
+
+https://{$MSN_HOST} {
+	import routes https
+}
+
+http://{$MSN_HOST} {
+	# Behind another proxy that does the HTTPS (README, "Behind nginx"), it says which the browser used.
+	map {http.request.header.X-Forwarded-Proto} {torii_scheme} {
+		https https
+		default http
+	}
+	# Browsers go to HTTPS for the site (its sign-in needs it), except: pictures and Messenger's own pages (Messenger
+	# loads tab icons and the Today pages over HTTP), and Windows XP's and 7's old browsers (Internet Explorer up to 10,
+	# anything on XP), which can't do TLS 1.2 with Let's Encrypt's root.
+	@to_https {
+		path / /about /account /account/* /download /download/* /auth/* /staff /staff/* /help /terms /report /fun /fun/*
+		not header_regexp oldbrowser User-Agent (MSIE\s|Windows\sNT\s5\.)
+		not header X-Forwarded-Proto https
+	}
+	redir @to_https https://{host}{uri} 308
+	import routes {torii_scheme}
+}

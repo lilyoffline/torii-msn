@@ -1,0 +1,42 @@
+diff --git a/front/msn/http/other.py b/front/msn/http/other.py
+index 45dffbb..9a16226 100644
+--- a/front/msn/http/other.py
++++ b/front/msn/http/other.py
+@@ -102,6 +102,9 @@ async def handle_storageservice(req: web.Request) -> web.Response:
+ 		mime = None
+ 		image_size = 0
+ 		image_thumb_size = 0
++		# Torii: when the picture last changed. WLM 2009 fetches its own picture again only when the profile says it changed
++		# after its copy; without a date it keeps the old one for good (a picture chosen on the site never showed).
++		photo_modified = None
+ 		
+ 		if files:
+ 			ext = files[0].suffix
+@@ -111,6 +114,7 @@ async def handle_storageservice(req: web.Request) -> web.Response:
+ 			image_size = image_path.stat().st_size
+ 			image_thumb_path = storage_path / '{}_thumb{}'.format(user.uuid, ext)
+ 			image_thumb_size = image_thumb_path.stat().st_size if image_thumb_path.exists() else image_size
++			photo_modified = util.misc.date_format(datetime.utcfromtimestamp(image_path.stat().st_mtime))
+ 		
+ 		return render(req, 'msn:storageservice/GetProfileResponse.xml', {
+ 			'storage_ns': storage_ns,
+@@ -122,6 +126,7 @@ async def handle_storageservice(req: web.Request) -> web.Response:
+ 			'mime': mime,
+ 			'size_static': image_size,
+ 			'size_small': image_thumb_size,
++			'photo_modified': photo_modified,
+ 			'roaming_info': roaming_info,
+ 			'host': settings.STORAGE_HOST,
+ 		})
+diff --git a/front/msn/tmpl/storageservice/GetProfileResponse.xml b/front/msn/tmpl/storageservice/GetProfileResponse.xml
+index 1dcc8dc..76bf84a 100644
+--- a/front/msn/tmpl/storageservice/GetProfileResponse.xml
++++ b/front/msn/tmpl/storageservice/GetProfileResponse.xml
+@@ -28,6 +28,7 @@
+ 					<DateModified>{{ now }}</DateModified>
+ 					<Photo>
+ 						<ResourceID>{{ cid }}!205</ResourceID>
++						{%- if photo_modified %}<DateModified>{{ photo_modified }}</DateModified>{% endif -%}
+ 						<DocumentStreams>
+ 							{%- if mime -%}
+ 								<DocumentStream>

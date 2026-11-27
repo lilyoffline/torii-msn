@@ -1,0 +1,13 @@
+/* Torii Messenger apps: the look of Messenger's own activity panes (2005-2009). */
+body { margin: 0; background: #fff; font: 11px Tahoma, Verdana, sans-serif; color: #333; overflow: hidden; }
+.bar { background: #dfeaf8; background: linear-gradient(#f3f8fe, #d3e3f7); border-bottom: 1px solid #a5bfe2; padding: 5px 8px; color: #1f3f7f; font-weight: bold; }
+.bar img { vertical-align: -3px; margin-right: 5px; }
+.status { margin: 8px 8px 6px; padding: 5px 7px; background: #fffbe5; border: 1px solid #ecd98b; text-align: center; min-height: 14px; }
+.status.mine { background: #e9f6e3; border-color: #9fd58a; color: #275c16; font-weight: bold; }
+.score { width: 100%; margin: 4px 0 2px; }
+.score td { text-align: center; padding: 2px 4px; font-size: 11px; }
+.score b { font-size: 16px; color: #1f3f7f; }
+.again { display: block; margin: 8px auto 0; font: bold 11px Tahoma, sans-serif; padding: 3px 14px; cursor: pointer;
+	border: 1px solid #003c74; border-radius: 3px; background: #f4f3ee; background: linear-gradient(#fff, #ece9d8); }
+.again[disabled] { color: #999; cursor: default; }
+.hint { margin: 6px 8px; color: #888; text-align: center; font-size: 10px; }

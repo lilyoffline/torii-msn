@@ -1,0 +1,13 @@
+diff --git a/front/msn/http/abservice.py b/front/msn/http/abservice.py
+index 619d9b1..ccbf2bc 100644
+--- a/front/msn/http/abservice.py
++++ b/front/msn/http/abservice.py
+@@ -306,7 +306,7 @@ def ab_ABContactAdd(req: web.Request, header: Any, action: Any, bs: BackendSessi
+ 			#if name not in _ANNOTATION_NAMES:
+ 			#	return web.HTTPInternalServerError()
+ 			value = find_element(annotation, 'Value')
+-			if name is 'AB.NickName':
++			if name == 'AB.NickName':
+ 				nickname = value
+ 	
+ 	add_ctc = False

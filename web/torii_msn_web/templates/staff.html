@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{% block title %}Staff · Torii Messenger{% endblock %}
+{% block content %}
+{% if msg %}<p class="notice">{{ msg }}</p>{% endif %}
+
+{% call msn.getstarted('Staff Center', 'Staff only. Everything you do here goes in the Staff Log.') %}
+	<table cellspacing="0" width="100%"><tr>
+		<td valign="top">
+			<div class="gh12"></div>
+			<form method="get" action="/staff" class="staffsearch">
+				<b>Find an account:</b><br>
+				<input name="q" value="{{ query }}" placeholder="Address, Torii name or id" autofocus>
+				<input type="image" src="/assets/msn/arrow_pill_r.gif" alt="Find" title="Find" class="staffgo">
+			</form>
+			<div class="gh12"></div>
+		</td>
+		<td valign="top" width="150" class="staffstats">
+			<div class="gh12"></div>
+			<table cellspacing="0" width="100%">
+				<tr><td>Accounts</td><td class="num">{{ total }}</td></tr>
+				<tr><td>Signed in</td><td class="num">{{ online_count }}</td></tr>
+				<tr><td>New lately</td><td class="num">{{ recent|length }}</td></tr>
+			</table>
+		</td>
+	</tr></table>
+{% endcall %}
+
+{% if query %}
+	{% call msn.section('Results for “' ~ query ~ '”' if results else 'Nothing found for “' ~ query ~ '”') %}
+		{% for r in results %}
+			<table cellspacing="0" width="100%" class="contactcard{% if r.disabled %} contactcard--off{% endif %}">
+				<tr>
+					<td valign="top" width="58" rowspan="2">
+						<div class="dpframe"><img src="{{ r.avatar_url or (osu_url ~ '/images/layout/avatar-guest.png') }}" alt="" width="48" height="48"></div>
+					</td>
+					<td valign="top">
+						<div class="cc-name">
+							<img src="/assets/buddy-{% if r.online %}online{% else %}away{% endif %}.svg" alt="" width="12" height="12" class="{% if not r.online %}cc-offline{% endif %}">
+							<b>{{ r.address }}</b>
+							{% if r.disabled %}<span class="tag tag--off">Turned off{% if r.staff_off %} by staff{% else %}: restricted on Torii{% endif %}</span>
+							{% elif r.online %}<span class="tag tag--ok">Online</span>
+							{% else %}<span class="tag">Offline</span>{% endif %}
+						</div>
+						<div class="greytext">Torii: <a href="{{ osu_url }}/users/{{ r.osu_id }}">{{ r.osu_username }}</a> (#{{ r.osu_id }}) &middot; since {{ r.created_at[:10] }}</div>
+					</td>
+				</tr>
+				<tr>
+					<td valign="top">
+						<form method="post" action="/staff/action" class="cc-actions">
+							<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="osu_id" value="{{ r.osu_id }}">
+							<button class="button" name="action" value="reset_password" type="submit" onclick="return confirm('Make a new Messenger password for {{ r.address }}?')">New password</button>
+							{% if r.online %}<button class="button" name="action" value="kick" type="submit">Sign out</button>{% endif %}
+							{% if r.staff_off %}<button class="button" name="action" value="on" type="submit">Turn back on</button>{% endif %}
+						</form>
+						{% if not r.staff_off %}
+							<form method="post" action="/staff/action" class="cc-off">
+								<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="osu_id" value="{{ r.osu_id }}">
+								<label>Turn off, because:</label>
+								<input name="reason" placeholder="what happened (goes in the log)" maxlength="200">
+								<button class="button button--warn" name="action" value="off" type="submit" onclick="return confirm('Turn off {{ r.address }} and sign them out?')">Turn off</button>
+							</form>
+						{% endif %}
+					</td>
+				</tr>
+			</table>
+		{% else %}
+			<p class="greytext">Try part of an address, a Torii name, or an exact Torii id.</p>
+		{% endfor %}
+	{% endcall %}
+{% endif %}
+
+<table cellspacing="0" width="100%"><tr>
+<td valign="top" width="391">
+	{% call msn.section('Message Everyone Online') %}
+		<form method="post" action="/staff/broadcast">
+			<input type="hidden" name="csrf" value="{{ csrf }}">
+			<div class="greytext" style="margin-bottom:4px">BanchoBot sends this to everyone signed in to Messenger right now ({{ online_count }}).</div>
+			<textarea name="text" rows="3" maxlength="1000" required></textarea>
+			<div style="margin-top:5px"><button class="button" type="submit" onclick="return confirm('Send this to everyone online?')">Send</button></div>
+		</form>
+	{% endcall %}
+
+	{% call msn.section('Staff Log') %}
+		<table cellspacing="0" width="100%" class="stafflog">
+			{% for e in log %}
+				<tr>
+					<td class="when" nowrap>{{ e.at }}</td>
+					<td><b>{{ e.staff_name }}</b> {{ e.action }}{% if e.target %} <a href="/staff?q={{ e.target | urlencode }}">{{ e.target }}</a>{% endif %}{% if e.detail %}<br><span class="greytext">{{ e.detail }}</span>{% endif %}</td>
+				</tr>
+			{% else %}
+				<tr><td class="greytext">Nothing yet.</td></tr>
+			{% endfor %}
+		</table>
+	{% endcall %}
+</td>
+<td width="9"></td>
+<td valign="top">
+	<div class="gh12"></div>
+	{% call msn.bluebox('Newest Addresses') %}
+		<table class="hbbtbl" cellspacing="0">
+			<tr><td class="gh12" colspan="2"></td></tr>
+			{% for r in recent %}
+				<tr><td valign="top" nowrap width="23"><img height="17" alt="" src="/assets/msn/arrow_pill_r.gif" width="21"></td><td width="100%" class="wrapanywhere"><a href="/staff?q={{ r.address | urlencode }}">{{ r.osu_username }}</a><br><span class="greytext">{{ r.created_at[:10] }}</span></td></tr>
+			{% else %}
+				<tr><td class="greytext" colspan="2">None yet.</td></tr>
+			{% endfor %}
+			<tr><td class="gh12" colspan="2"></td></tr>
+		</table>
+	{% endcall %}
+</td>
+</tr></table>
+{% endblock %}

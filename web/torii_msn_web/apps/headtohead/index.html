@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<title>Torii Head-to-Head</title>
+<link rel="stylesheet" href="../common/app.css">
+<style>
+	body { overflow: auto; }
+	#card { margin: 8px; }
+	.faces td { text-align: center; vertical-align: top; }
+	.faces .vs { font: bold 18px "Trebuchet MS", sans-serif; color: #e2580c; vertical-align: middle; }
+	.pic { width: 72px; height: 72px; border: 1px solid #a5bfe2; display: block; margin: 0 auto 4px; }
+	.pic.none { line-height: 72px; font: bold 32px/72px Tahoma; color: #a5bfe2; background: #f2f7fd; }
+	.name { font-weight: bold; font-size: 12px; word-break: break-all; }
+	.name a { color: #1f3f7f; text-decoration: none; }
+	.sub { color: #888; font-size: 10px; }
+	.stats { margin-top: 10px; border-collapse: collapse; }
+	.stats td { padding: 4px 6px; border-bottom: 1px solid #e3eaf5; text-align: center; }
+	.stats .k { color: #5c5c5c; font-size: 10px; text-transform: uppercase; width: 30%; }
+	.stats .v { font-size: 12px; width: 35%; }
+	.stats .win { color: #275c16; font-weight: bold; background: #e9f6e3; }
+	#ask { margin: 10px 8px; display: none; }
+	#ask input { width: 100%; box-sizing: border-box; margin-bottom: 4px; font: 11px Tahoma; border: 1px solid #7f9db9; padding: 2px; }
+</style>
+<script src="../common/p4.js"></script>
+</head>
+<body>
+<div class="bar"><img src="icon.png" width="16" height="16" alt="">Torii Head-to-Head</div>
+<div class="status" id="status">Waiting for the other person to open it&hellip;</div>
+<div id="ask">
+	<input id="me" placeholder="your address, like name@msn.shikkesora.com">
+	<input id="them" placeholder="their address">
+	<button class="again" id="go">Compare</button>
+</div>
+<div id="card"></div>
+<div class="hint">Stats from Torii (osu!). People who hide their address on their profile aren't shown.</div>
+<script>
+(function () {
+	function $(id) { return document.getElementById(id); }
+	function load(me, them) {
+		$('status').innerHTML = 'Looking you both up&hellip;';
+		var x = window.XMLHttpRequest ? new XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
+		x.open('GET', 'card?me=' + encodeURIComponent(me) + '&them=' + encodeURIComponent(them) + '&t=' + new Date().getTime(), true);
+		x.onreadystatechange = function () {
+			if (x.readyState !== 4) return;
+			if (x.status === 200) { $('card').innerHTML = x.responseText; $('status').style.display = 'none'; }
+			else $('status').innerHTML = "Couldn't reach Torii just now.";
+		};
+		x.send(null);
+	}
+	P4.onStart = function () {
+		if (P4.local) {
+			$('status').innerHTML = 'Not in Messenger: type two addresses.';
+			$('ask').style.display = 'block';
+			$('go').onclick = function () { load($('me').value, $('them').value); };
+			return;
+		}
+		load(P4.email(true), P4.email(false));
+	};
+	P4.onLeft = function () { };
+	window.onload = P4.ready;
+})();
+</script>
+</body>
+</html>

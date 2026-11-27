@@ -1,0 +1,92 @@
+diff --git a/front/msn/misc.py b/front/msn/misc.py
+index f541fb2..2f6b78d 100644
+--- a/front/msn/misc.py
++++ b/front/msn/misc.py
+@@ -461,7 +461,7 @@ def gen_mail_data(
+ 		)
+ 	
+ 	return MAIL_DATA_PAYLOAD.format(
+-		e = (E_MAIL_DATA_PAYLOAD if e_node else ''),
++		e = (E_MAIL_DATA_PAYLOAD.format(n = torii_unread(user)) if e_node else ''),
+ 		q = (Q_MAIL_DATA_PAYLOAD if q_node else ''),
+ 		m = md_m_pl,
+ 	)
+@@ -525,7 +525,15 @@ def _encode_friendly(friendlyname: str, charset: str, encoding: str, *, space: b
+ 
+ MAIL_DATA_PAYLOAD = '<MD>{e}{q}{m}</MD>'
+ 
+-E_MAIL_DATA_PAYLOAD = '<E><I>0</I><IU>0</IU><O>0</O><OU>0</OU></E>'
++E_MAIL_DATA_PAYLOAD = '<E><I>{n}</I><IU>{n}</IU><O>0</O><OU>0</OU></E>'
++
++def torii_unread(user: User) -> int:
++	# Torii: the "new e-mail" count is the player's unread Torii notifications (front/torii_online.py).
++	try:
++		from front.torii_online import unread_count
++		return unread_count(user.uuid)
++	except Exception:
++		return 0
+ 
+ Q_MAIL_DATA_PAYLOAD = '<Q><QTM>409600</QTM><QNM>204800</QNM></Q>'
+ 
+diff --git a/front/msn/msnp_ns.py b/front/msn/msnp_ns.py
+index 1c78f83..6977c0e 100644
+--- a/front/msn/msnp_ns.py
++++ b/front/msn/msnp_ns.py
+@@ -26,7 +26,7 @@ from core.client import Client
+ from .msnp import MSNPCtrl
+ from .misc import (
+ 	build_presence_notif, cid_format, encode_payload, decode_capabilities_capabilitiesex, decode_email_networkid,
+-	normalize_pop_id, decode_email_pop, gen_mail_data, gen_signedticket_xml, uuid_to_high_low,
++	normalize_pop_id, decode_email_pop, gen_mail_data, gen_signedticket_xml, uuid_to_high_low, torii_unread,
+ 	generate_rps_key, encrypt_with_key_and_iv_tripledes_cbc, Err, MSNStatus, MSNObj,
+ )
+ 
+@@ -642,7 +642,9 @@ class MSNPCtrlNS(MSNPCtrl):
+ 		self.send_reply('UUX', trid, 0)
+ 	
+ 	def _m_url(self, trid: str, *ignored: str) -> None:
+-		self.send_reply('URL', trid, '/unused1', '/unused2', 1)
++		# Torii: the inbox (and a new e-mail's link) is the player's Torii notifications. Messenger posts a sign-in
++		# form to the second address with the first as where to go; the site's /inbox sends it on.
++		self.send_reply('URL', trid, '/notifications', 'https://TORII_MSN_DOMAIN/inbox', 2)
+ 	
+ 	def _m_adg(self, trid: str, name: str, ignored: Optional[str] = None) -> None:
+ 		#>>> ADG 276 New Group
+@@ -1291,6 +1293,9 @@ class MSNPCtrlNS(MSNPCtrl):
+ 					ct = 'text/x-msmsgsinitialmdatanotification', md = gen_mail_data(user, backend),
+ 				)
+ 				self.send_reply('MSG', 'Hotmail', 'Hotmail', msg2)
++			else:
++				# Torii: MSN 1 to 6 take the "new e-mail" count from this (7 and newer from the mail data above).
++				self.send_reply('MSG', 'Hotmail', 'Hotmail', encode_payload(PAYLOAD_MSG_TORII_INBOX, unread = torii_unread(user)))
+ 			if self.backend.notify_maintenance:
+ 				bs.evt.on_system_message(1, self.backend.maintenance_mins)
+ 		
+@@ -2568,7 +2573,7 @@ Content-Length: 53
+ PAYLOAD_MSG_1 = '''MIME-Version: 1.0
+ Content-Type: text/x-msmsgsprofile; charset=UTF-8
+ LoginTime: {time}
+-EmailEnabled: 0
++EmailEnabled: 1
+ MemberIdHigh: {high}
+ MemberIdLow: {low}
+ lang_preference: 1033
+@@ -2592,6 +2597,18 @@ MPOPEnabled: {mpop}
+ '''
+ 
+ # OIMs
++# Torii: the "new e-mail" count for MSN 1 to 6 (the player's unread Torii notifications).
++PAYLOAD_MSG_TORII_INBOX = '''MIME-Version: 1.0
++Content-Type: text/x-msmsgsinitialemailnotification; charset=UTF-8
++
++Inbox-Unread: {unread}
++Folders-Unread: 0
++Inbox-URL: /notifications
++Folders-URL: /notifications
++Post-URL: https://TORII_MSN_DOMAIN/inbox
++
++'''
++
+ PAYLOAD_MSG_2 = '''MIME-Version: 1.0
+ Content-Type: {ct}; charset=UTF-8
+ 

@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{% block title %}{{ _('Fun &amp; Games') }} · Torii Messenger{% endblock %}
+{% block content %}
+<table class="newcontent" cellspacing="0" width="100%">
+	<tr>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_l.gif" width="12"></td>
+		<td class="topbg" width="367" height="82">{{ _('Fun &amp; Games: make Messenger yours!') }}</td>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_r.gif" width="12"></td>
+		<td width="1"><img height="101" alt="" src="/assets/msn/head_dotties.gif" width="1"></td>
+		<td class="headside" valign="middle" align="center">
+			<img src="/assets/fun/dp/hitcircle.png" width="64" height="64" alt="">
+			<div class="headsub">{{ _('Free osu! display pictures and emoticons') }}</div>
+		</td>
+	</tr>
+	<tr><td height="9" colspan="5"></td></tr>
+</table>
+
+{% call msn.section(_('Display Pictures')) %}
+	<p>{{ _('Show your best grade or your favourite mod. Click one to save it, then in Messenger click your picture (top left), <b>Browse&hellip;</b> and pick the file. Or <a href="/assets/fun/torii-display-pictures.zip"><b>get them all</b></a> (zip).') }}</p>
+	<table cellspacing="0" class="funpics"><tr>
+		{% for d in dps %}
+			<td><a href="/assets/fun/dp/{{ d.file }}" download><img src="/assets/fun/dp/{{ d.file }}" width="64" height="64" alt="{{ d.name }}" title="{{ d.name }}"><br>{{ d.name }}</a></td>
+			{% if loop.index % 6 == 0 and not loop.last %}</tr><tr>{% endif %}
+		{% endfor %}
+	</tr></table>
+	<p class="greytext">{{ _('Have Windows Live Messenger 8.5 or newer? It can use your Torii avatar by itself: see <a href="/account">your account</a>.') }}</p>
+{% endcall %}
+
+{% if classic.tiles %}
+{% call msn.section(_('Classic MSN Display Pictures')) %}
+	<p>{{ _("The pictures messenger.msn.com gave away in 2004 and 2005, Microsoft's originals. Click one to save it, then in Messenger click your picture, <b>Browse&hellip;</b> and pick the file. Or <a href=\"/assets/fun/msn/classic-display-pictures.zip\"><b>get them all</b></a> (zip).") }}</p>
+	{% for cat in classic.tiles %}
+		<h3 class="funcat">{{ _(cat.title) }}</h3>
+		<table cellspacing="0" class="funpics"><tr>
+			{% for d in cat.files %}
+				<td><a href="/assets/fun/msn/tiles/{{ cat.key }}/{{ d.file }}" download><img src="/assets/fun/msn/tiles/{{ cat.key }}/{{ d.file }}" width="64" height="64" alt="{{ d.name }}" title="{{ d.name }}"><br>{{ d.name }}</a></td>
+				{% if loop.index % 6 == 0 and not loop.last %}</tr><tr>{% endif %}
+			{% endfor %}
+		</tr></table>
+	{% endfor %}
+{% endcall %}
+{% endif %}
+
+{% if classic.backgrounds %}
+{% call msn.section(_('Classic MSN Backgrounds')) %}
+	<p>{{ _('Conversation backgrounds from messenger.msn.com, for Messenger 7 and newer. Save one, then in a conversation click the <b>backgrounds</b> button (or <b>Background</b> in the menu), <b>Browse&hellip;</b> and pick it. Or <a href="/assets/fun/msn/classic-backgrounds.zip"><b>get them all</b></a> (zip).') }}</p>
+	<table cellspacing="0" class="funpics"><tr>
+		{% for b in classic.backgrounds %}
+			<td><a href="/assets/fun/msn/backgrounds/{{ b.file }}" download><img src="/assets/fun/msn/backgrounds/{{ b.file }}" width="96" height="72" alt="{{ b.name }}" title="{{ b.name }}" style="object-fit:cover"><br>{{ b.name }}</a></td>
+			{% if loop.index % 4 == 0 and not loop.last %}</tr><tr>{% endif %}
+		{% endfor %}
+	</tr></table>
+{% endcall %}
+{% endif %}
+
+{% call msn.section(_('Emoticons')) %}
+	<p>{{ _('Type the shortcut in a chat and your contacts see the picture. In Messenger, open <b>Tools</b>, then <b>Emoticons&hellip;</b> (<b>My Emoticons</b> in some versions), click <b>Create</b>, pick the picture and type its shortcut. Messenger 6 or newer. <a href="/assets/fun/torii-emoticons.zip"><b>Get them all</b></a> (zip).') }}</p>
+	<table cellspacing="0" class="funemo">
+		<tr><th>{{ _('Picture') }}</th><th>{{ _('Shortcut') }}</th><th>{{ _('Means') }}</th><th></th></tr>
+		{% for e in emoticons %}
+			<tr>
+				<td><img src="/assets/fun/emoticons/{{ e.file }}" width="19" height="19" alt="{{ e.shortcut }}"></td>
+				<td><code>{{ e.shortcut }}</code></td>
+				<td>{{ e.means }}</td>
+				<td><a href="/assets/fun/emoticons/{{ e.file }}" download>{{ _('Save') }}</a></td>
+			</tr>
+		{% endfor %}
+	</table>
+{% endcall %}
+
+{% call msn.section(_('Games &amp; Activities')) %}
+	<table cellspacing="0" width="100%">
+		<tr><td class="gh6" colspan="2"></td></tr>
+		{% for a in apps %}
+			{% call msn.feature('/activities/' ~ a.path ~ 'icon.png', a.name) %}
+				{{ a.description }}
+				<div class="gpt6"></div><a class="slnk" href="/activities/{{ a.path }}index.html">{{ _('Try it here') }}</a>
+			{% endcall %}
+			{% if not loop.last %}{{ msn.rule() }}{% endif %}
+		{% endfor %}
+		<tr><td class="gh12" colspan="2">&nbsp;</td></tr>
+	</table>
+	<p>{{ _("In a conversation, click <b>Games</b> (or <b>Activities</b>) and pick one: your contact gets an invitation, and when they accept it opens next to the chat for both of you. Made by us for Torii; we haven't tried them in every Messenger yet, so tell us how it goes.") }}</p>
+	<p class="greytext">{{ _('Invitation never starts? Games, file transfers, winks and display pictures go straight between your Messengers, and some school or work networks block that while chat still works. Try again at home or on another network.') }}</p>
+{% endcall %}
+
+{% endblock %}

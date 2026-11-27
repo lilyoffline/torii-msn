@@ -1,0 +1,49 @@
+{% extends 'today_tab.html' %}
+{#- The "Top Plays" tab in Messenger's window (rebrand.py / tabs.xml): the week's biggest plays, who's in osu! now
+    and the top players, in Torii Today's narrow 2005 boxes. -#}
+{% block brand %}{{ _('Plays') }}{% endblock %}
+{% block page %}
+	<div class="box">
+		<h2><a href="{{ osu_url }}/rankings/osu/performance">{{ _('Top Plays This Week') }}</a></h2>
+		<div class="boxb">
+			{% if plays %}
+				<table class="who" cellspacing="0" cellpadding="0">
+					{% for p in plays %}
+						<tr>
+							<td>{% if p.cover %}<a href="{{ osu_url }}/b/{{ p.beatmap_id }}"><img src="{{ p.cover }}" alt="" /></a>{% endif %}</td>
+							<td><a href="{{ osu_url }}/users/{{ p.user_id }}"><b>{{ p.username }}</b></a> <span class="up">{{ p.pp }}pp</span> ({{ p.rank }})<br />
+							<a href="{{ osu_url }}/b/{{ p.beatmap_id }}">{{ p.title }}</a>{% if p.mods %} +{{ p.mods }}{% endif %}</td>
+						</tr>
+					{% endfor %}
+				</table>
+			{% else %}
+				{{ _('No plays this week yet. Go set one!') }}
+			{% endif %}
+		</div>
+	</div>
+
+	<div class="box">
+		<h2><a href="{{ osu_url }}">{{ _('In osu! Now') }}</a></h2>
+		<div class="boxb blue"><table class="stats" cellspacing="0">
+			<tr><td>{{ _('Playing a map') }}</td><td class="n">{{ stats.playing }}</td></tr>
+		</table></div>
+	</div>
+
+	{% if players %}
+	<div class="box">
+		<h2><a href="{{ osu_url }}/rankings/osu/performance">{{ _('Top Players') }}</a></h2>
+		<div class="boxb"><ol>
+			{% for p in players[:10] %}<li><a href="{{ osu_url }}/users/{{ p.id }}">{{ p.username }}</a> <span>{{ p.pp }}pp</span></li>{% endfor %}
+		</ol></div>
+	</div>
+	{% endif %}
+
+	{% if maps %}
+	<div class="box">
+		<h2><a href="{{ osu_url }}/beatmapsets">{{ _('Newly Ranked') }}</a></h2>
+		<div class="boxb"><ul>
+			{% for m in maps[:5] %}<li><a href="{{ osu_url }}/beatmapsets/{{ m.id }}">{{ m.artist }} - {{ m.title }}</a></li>{% endfor %}
+		</ul></div>
+	</div>
+	{% endif %}
+{% endblock %}

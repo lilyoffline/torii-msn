@@ -1,0 +1,94 @@
+/* The 2009 theme (Windows Live, the Windows 7 years: download.live.com/messenger in October 2009, Wayback Machine).
+   Same pages as the 2005 one; this restyles them: their sky-blue wave header (wave.jpg, bar.png), Segoe UI/Tahoma
+   on white, orange headings, plain white boxes instead of 2005's orange ones. Only under body.theme-live. */
+
+body.theme-live { background: #fcfcfc; color: #444; font-family: "Segoe UI", Tahoma, Verdana, Arial, sans-serif; font-size: 13px; }
+.theme-live a { color: #06c; }
+.theme-live a:hover { color: #039; }
+.theme-live #newright, .theme-live #newright table, .theme-live #left table, .theme-live .content, .theme-live .secbody,
+.theme-live .bluebody, .theme-live .leftbox, .theme-live .hbobody { font-family: "Segoe UI", Tahoma, Verdana, Arial, sans-serif; font-size: 12px; color: #444; }
+
+/* Header: the wave, the glassy bar with the links, the page title. */
+.live-hd { height: 101px; background: #d6eef8 url(/assets/live/wave.jpg) center top no-repeat; }
+.live-bar { height: 40px; background: url(/assets/live/bar.png) repeat-x; }
+.live-in { width: 960px; margin: 0 auto; position: relative; }
+.live-brand { position: absolute; left: 0; top: 9px; font-size: 15px; color: #333; text-decoration: none; white-space: nowrap; }
+.live-brand img { vertical-align: middle; margin-right: 6px; }
+.theme-live a.live-brand { color: #333; }
+.live-nav { position: absolute; left: 190px; top: 12px; white-space: nowrap; }
+.theme-live .live-nav a { color: #333; margin-right: 16px; font-size: 12px; text-decoration: none; }
+.theme-live .live-nav a:hover { text-decoration: underline; }
+.live-me { position: absolute; right: 0; top: 11px; white-space: nowrap; font-size: 12px; color: #333; }
+.theme-live .live-me a, .theme-live .live-me button.headbutton { color: #333; font-size: 12px; margin-left: 12px; }
+.live-title { position: absolute; left: 58px; top: 50px; margin: 0; font-size: 24px; font-weight: normal; color: #000; }
+.live-title-icon { position: absolute; left: 0; top: 47px; }
+.live-crumb { position: absolute; left: 59px; top: 81px; font-size: 11px; color: #666; }
+
+/* The page: centred, white, no 2005 blue around it. */
+.theme-live table.content { margin: 0 auto; width: 960px; background: #fff; border: 1px solid #e3e3e3; border-top: 0; }
+.theme-live #left { background: #fff; width: 180px; padding: 12px 0 0 12px; }
+.theme-live #newright { width: auto; background: #fff; padding: 12px 18px 0 18px; }
+
+/* Left column: a plain list, the page you're on in bold. */
+.theme-live div#nav { background: transparent; width: 168px; padding-bottom: 6px; }
+.theme-live div#nav a, .theme-live div#nav a.sub, .theme-live div#nav a.open, .theme-live div#nav a.active, .theme-live div#nav a.subactive {
+	background: none; border: 0; color: #06c; padding: 4px 0 4px 0; font-size: 12px; }
+.theme-live div#nav a.active, .theme-live div#nav a.subactive { color: #000; }
+.theme-live div#nav a div#NavHeading { font-weight: normal; font-size: 13px; }
+.theme-live div#nav a.active div#NavHeading, .theme-live div#nav a.subactive div#NavHeading { font-weight: bold; }
+.theme-live div#nav a.sub { padding-left: 10px; }
+.theme-live div#nav span.unlink { display: none; }
+.theme-live .newuser { border: 1px solid #cde5f3; background: #f3f9fd; }
+.theme-live .newuser a { color: #06c; }
+.theme-live .p1, .theme-live .p2 { background: none; color: #f4793a; font-size: 14px; font-weight: normal; text-align: left; padding: 6px 0 3px; margin: 0; }
+.theme-live .leftbox { border: 0; border-top: 1px solid #e5e5e5; margin: 0; padding: 6px 0; }
+
+/* 2005's orange section boxes become a heading and white space. */
+/* Only the boxes' own corner pictures (straight in their cells), not pictures inside them. */
+.theme-live .stbl > tbody > tr > td > img, .theme-live .hbo > tbody > tr > td > img, .theme-live .bluebox > tbody > tr > td > img,
+.theme-live .bigbtn img { display: none; }
+.theme-live td.sbo { background: none; color: #f4793a; font-size: 17px; font-weight: normal; padding: 10px 0 4px; border-bottom: 1px solid #e5e5e5; }
+.theme-live .secbody { padding: 8px 0 6px; color: #444; }
+.theme-live .sh { color: #22436c; font-size: 13px; }
+
+/* The page-top banners (Fun & Games' orange one): a big navy heading on white. */
+/* (Hidden, then the side picture shown again: IE8, Windows 7's, skips any rule with :not().) */
+.theme-live .newcontent > tbody > tr > td > img { display: none; }
+.theme-live .newcontent > tbody > tr > td.headside > img { display: inline; }
+.theme-live td.topbg { background: none; color: #22436c; font-size: 22px; font-weight: normal; padding: 6px 0; height: auto; }
+.theme-live .headside { background: none; }
+
+/* The "Get Started" box: a big navy heading, no orange. */
+.theme-live .hbo, .theme-live .hbo table, .theme-live td.hpm, .theme-live td.hpmbg, .theme-live td.hpbbg { background: none; border: 0; }
+.theme-live .hbo .hh { color: #22436c; font-size: 22px; font-weight: normal; }
+.theme-live .hbobody, .theme-live .hbobody b { color: #444; }
+.theme-live .hbobody a, .theme-live .lnk a, .theme-live .lnk a:visited { color: #06c; }
+
+/* Blue side boxes: a pale blue panel. */
+.theme-live .hbbg, .theme-live .hbb { background: #eef6fb; }
+.theme-live .hbb .hh { color: #22436c; }
+.theme-live .bluebody { background: #f6fafd; border: 1px solid #e1eef7; border-top: 0; padding: 6px 8px; }
+
+/* "Download Now!": a Windows 7 button. */
+.theme-live .bigbtn td, .theme-live td.dldbg { background: none; }
+/* (A plain colour first for Internet Explorer up to 9, which has no gradients; IE6-8 use its own filter.) */
+.theme-live td.dldbg a { display: inline-block; padding: 6px 22px; border: 1px solid #3c7fb1; border-radius: 3px; text-decoration: none;
+	background-color: #cbeafc; filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#eaf6fd', endColorstr='#a7d9f5');
+	background-image: linear-gradient(#eaf6fd, #d9f0fc 45%, #bee6fd 50%, #a7d9f5); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+.theme-live td.dldbg a:hover { background-color: #d8f0fd; background-image: linear-gradient(#f2f9fe, #e3f4fd 45%, #c8ebfd 50%, #b4e2f8); }
+.theme-live .DL { color: #000; font-size: 14px; font-weight: normal; }
+
+/* Footer: grey on white, as theirs. */
+.theme-live .live-ft { width: 960px; margin: 0 auto; padding: 12px 0 18px; color: #666; font-size: 11px; }
+.theme-live .live-ft a { color: #444; margin-right: 14px; }
+.theme-live .hairline { display: none; }
+.theme-live .live-ft .pickers a { color: #444; margin: 0; }
+
+/* The account panel and sign-in in Windows Live's blues. */
+.theme-live .acct__nav { border-right-color: #e5e5e5; }
+.theme-live .acct__menu, .theme-live .acct__menu a { border-color: #e5e5e5; }
+.theme-live .acct__menu a { color: #22436c; }
+.theme-live .acct__menu a:hover { background: #f3f9fd; }
+.theme-live .acct__menu a.on { background: #e3f4fd; color: #22436c; border-left: 3px solid #a7d9f5; padding-left: 3px; }
+.theme-live .acct__h, .theme-live .signin__h { color: #f4793a; font-weight: normal; font-size: 15px; }
+.theme-live .pluslist td { border-bottom-color: #e5e5e5; }

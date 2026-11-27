@@ -1,0 +1,7 @@
+[
+	{ "caption": "Play osu! with your friends on Torii", "hiturl": "TORII_WEB_URL" },
+	{ "caption": "How do you rank? See the Torii leaderboards", "hiturl": "TORII_WEB_URL/rankings/osu/performance" },
+	{ "caption": "Free osu! display pictures and emoticons", "hiturl": "https://TORII_MSN_DOMAIN/fun" },
+	{ "caption": "Add banchobot@TORII_MSN_DOMAIN and type !stats", "hiturl": "https://TORII_MSN_DOMAIN/about" },
+	{ "caption": "Bring your Torii friends into Messenger", "hiturl": "https://TORII_MSN_DOMAIN/account" }
+]

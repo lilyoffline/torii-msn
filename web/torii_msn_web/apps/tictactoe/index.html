@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<title>Tic Tac Toe</title>
+<link rel="stylesheet" href="../common/app.css">
+<style>
+	#board { border-collapse: collapse; margin: 6px auto 0; }
+	#board td { width: 92px; height: 92px; border: 3px solid #a5bfe2; text-align: center; vertical-align: middle;
+		font: bold 64px "Trebuchet MS", Arial, sans-serif; cursor: pointer; padding: 0; }
+	#board tr:first-child td { border-top: 0; } #board tr:last-child td { border-bottom: 0; }
+	#board td:first-child { border-left: 0; } #board td:last-child { border-right: 0; }
+	#board td:hover { background: #f2f7fd; }
+	#board td.x { color: #1f6fd1; } #board td.o { color: #e2580c; }
+	#board td.won { background: #e9f6e3; }
+</style>
+<script src="../common/p4.js"></script>
+</head>
+<body>
+<div class="bar"><img src="icon.png" width="16" height="16" alt="">Tic Tac Toe</div>
+<table class="score"><tr>
+	<td><span id="n0"></span> <span style="color:#1f6fd1">(X)</span><br><b id="s0">0</b></td>
+	<td><span id="n1"></span> <span style="color:#e2580c">(O)</span><br><b id="s1">0</b></td>
+</tr></table>
+<div class="status" id="status">Waiting for the other person to open the game&hellip;</div>
+<table id="board">
+	<tr><td id="c0"></td><td id="c1"></td><td id="c2"></td></tr>
+	<tr><td id="c3"></td><td id="c4"></td><td id="c5"></td></tr>
+	<tr><td id="c6"></td><td id="c7"></td><td id="c8"></td></tr>
+</table>
+<button class="again" id="again" disabled>Play again</button>
+<div class="hint" id="hint"></div>
+<script>
+(function () {
+	var LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+	var me = P4.isInviter() ? 0 : 1, board, turn, round = 0, over = true, scores = [0, 0], wantAgain = [false, false], playing = false;
+	var names = P4.local ? ['Player 1', 'Player 2'] : (me === 0 ? [P4.myName(), P4.theirName()] : [P4.theirName(), P4.myName()]);
+	function $(id) { return document.getElementById(id); }
+	function text(id, t) { var el = $(id); el.innerHTML = ''; el.appendChild(document.createTextNode(t)); }
+	text('n0', names[0]); text('n1', names[1]);
+	if (P4.local) text('hint', 'Not in Messenger: two players take turns on this screen.');
+
+	function status(t, mine) { text('status', t); $('status').className = 'status' + (mine ? ' mine' : ''); }
+	function whose() {
+		if (P4.local) return status(names[turn] + "'s turn (" + (turn ? 'O' : 'X') + ')', false);
+		status(turn === me ? 'Your turn' : names[turn] + "'s turn", turn === me);
+	}
+	function newRound() {
+		round++; board = [null, null, null, null, null, null, null, null, null];
+		turn = (round + 1) % 2; over = false; wantAgain = [false, false];
+		for (var i = 0; i < 9; i++) { var c = $('c' + i); c.innerHTML = ''; c.className = ''; }
+		$('again').disabled = true; whose();
+	}
+	function place(i, who) {
+		if (over || board[i] !== null || who !== turn) return false;
+		board[i] = who; var c = $('c' + i); c.innerHTML = who ? 'O' : 'X'; c.className = who ? 'o' : 'x';
+		for (var l = 0; l < LINES.length; l++) {
+			var L = LINES[l];
+			if (board[L[0]] === who && board[L[1]] === who && board[L[2]] === who) {
+				for (var k = 0; k < 3; k++) $('c' + L[k]).className += ' won';
+				scores[who]++; text('s' + who, String(scores[who])); return finish(P4.local ? names[who] + ' wins!' : (who === me ? 'You win!' : names[who] + ' wins!'), who === me);
+			}
+		}
+		for (var j = 0; j < 9; j++) if (board[j] === null) { turn = 1 - turn; whose(); return true; }
+		return finish("It's a draw.", false);
+	}
+	function finish(t, mine) { over = true; status(t, mine); $('again').disabled = false; return true; }
+	function again(who) {
+		wantAgain[who] = true;
+		if (P4.local || (wantAgain[0] && wantAgain[1])) return newRound();
+		if (who === me) { $('again').disabled = true; status('Waiting for ' + names[1 - me] + '…', false); }
+		else status(names[who] + ' wants to play again', false);
+	}
+
+	for (var i = 0; i < 9; i++) (function (i) {
+		$('c' + i).onclick = function () {
+			if (!playing) return;
+			var who = P4.local ? turn : me;
+			if (place(i, who) && !P4.local) P4.send('m' + i);
+		};
+	})(i);
+	$('again').onclick = function () { again(P4.local ? 0 : me); if (!P4.local) P4.send('again'); };
+
+	P4.onStart = function () { playing = true; newRound(); };
+	P4.onData = function (d) {
+		if (d.charAt(0) === 'm') place(parseInt(d.substring(1), 10), 1 - me);
+		else if (d === 'again') again(1 - me);
+	};
+	P4.onLeft = function () { playing = false; over = true; status(names[1 - me] + ' closed the game.', false); $('again').disabled = true; };
+	window.onload = P4.ready;
+})();
+</script>
+</body>
+</html>

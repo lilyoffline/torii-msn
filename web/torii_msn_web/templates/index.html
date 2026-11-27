@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% import '_msn.html' as msn %}
+{#- Their home page of July 2005: the orange banner, "Get Started" with the Download Now! button, Features, and the
+    blue boxes on the right. -#}
+{% block content %}
+<table class="newcontent" cellspacing="0" width="100%">
+	<tr>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_l.gif" width="12"></td>
+		<td class="topbg" width="367" height="82">{{ _('Live Instantly - Get Torii Messenger NOW!') }}</td>
+		<td width="12"><img height="101" alt="" src="/assets/msn/headend_r.gif" width="12"></td>
+		<td width="1"><img height="101" alt="" src="/assets/msn/head_dotties.gif" width="1"></td>
+		<td class="headside" valign="middle" align="center">
+			<div class="headnum">{{ online_count }}</div>
+			<div class="headnumtext">{% if online_count == 1 %}{{ _('person on Messenger now') }}{% else %}{{ _('people on Messenger now') }}{% endif %}</div>
+			<div class="headsub">{{ _('%(count)s Torii players have an address', count = total) }}</div>
+		</td>
+	</tr>
+	<tr><td height="9" colspan="5"></td></tr>
+</table>
+
+<table cellspacing="0" width="100%"><tr>
+<td valign="top" width="391">
+	{% call msn.getstarted(_('Get Started'), _('<a href="/terms">Terms of Use</a>')) %}
+		<table cellspacing="0" width="100%"><tr>
+			<td class="w210" valign="top">
+				<div class="gh12"></div>
+				<div>{{ _("With Torii Messenger you chat with your Torii friends in the real MSN Messenger, in real time. Sign in with your Torii account, pick your own <b>@%(domain)s</b> address, and you're in. And, oh by the way - it's FREE!", domain = msn_domain) }}</div>
+				<div class="gh12"></div>
+				{% if not session.osu_id %}
+					{{ msn.button('/auth/login', _('Get an address!')) }}
+				{% elif not me %}
+					{{ msn.button('/account', _('Pick your address!')) }}
+				{% else %}
+					{{ msn.button('/download', _('Download Now!')) }}
+				{% endif %}
+				<div class="gh12"></div>
+				<div class="dlt">{{ _('Download times') }}</div>
+				<table class="dltbl" cellspacing="0">
+					<tr><td class="gh3"></td></tr>
+					<tr><td>DSL/Cbl:</td><td>56k mod:</td><td>28.8k mod:</td></tr>
+					<tr><td>1 sec.</td><td>3 min.</td><td>6 min.</td></tr>
+				</table>
+				<div class="gh8">&nbsp;</div>
+				<div>{{ _('Setup is 1 MB; it fetches Messenger 7.5 (about 10 MB) for you.') }}</div>
+				<div class="gh12"></div>
+			</td>
+			<td valign="top" align="right" class="getme">
+				{% if me %}
+					<div class="getme__box">
+						{% if me.avatar_url %}<img src="{{ me.avatar_url }}" alt="" width="64" height="64"><br>{% endif %}
+						<b>{{ me.osu_username }}</b><br>{{ me.address }}
+					</div>
+				{% elif session.osu_id %}
+					<div class="getme__box">{{ _('Signed in as') }}<br><b>{{ session.username }}</b></div>
+				{% endif %}
+			</td>
+		</tr></table>
+	{% endcall %}
+
+	{% call msn.section(_('Features')) %}
+		<table cellspacing="0" width="100%">
+			<tr><td class="gh6" colspan="2"></td></tr>
+			{% call msn.feature('/assets/msn/icon_lg_cat.gif', _('Express Yourself')) %}
+				{{ _('Your own <b>@%(domain)s</b> address, tied to your Torii account, with your Torii avatar as your display picture in Windows Live Messenger 8.5. Your address can show on your Torii profile too, so people find you.', domain = msn_domain) }}
+				<div class="gpt12"></div><a class="slnk" href="/account">{{ _('Learn More') }}</a>
+			{% endcall %}
+			{{ msn.rule() }}
+			{% call msn.feature('/assets/msn/icon_lg_fungames.gif', _('Fun &amp; Games')) %}
+				{{ _('The map you\'re playing in osu! shows as your "now playing" line. Add <b>banchobot@%(domain)s</b> for <b>!stats</b>, <b>!recent</b> and <b>!best</b>, and for alerts when a contact starts playing, when you set a new top play, or when someone takes your #1.', domain = msn_domain) }}
+				<div class="gpt12"></div><a class="slnk" href="/account">{{ _('Learn More') }}</a>
+			{% endcall %}
+			{{ msn.rule() }}
+			{% call msn.feature('/assets/msn/icon_lg_parcont.gif', _('Help Protect Your Account')) %}
+				{{ _('Messenger gets its own password, never your Torii one. Your osu! friends come in with one click, and nobody outside your list can message you without your approval. Restricted on Torii means off on Messenger.') }}
+				<div class="gpt12"></div><a class="slnk" href="/terms">{{ _('Learn More') }}</a>
+			{% endcall %}
+			<tr><td class="gh12" colspan="2">&nbsp;</td></tr>
+		</table>
+	{% endcall %}
+
+	{% call msn.section(_("Who's Online")) %}
+		<div class="gh6"></div>
+		{% if people %}
+			<table cellspacing="0" cellpadding="0" class="people">
+				{% for row in people|batch(3) %}
+					<tr>
+						{% for p in row %}
+							<td width="33%" valign="top"><a href="{{ osu_url }}/users/{{ p.osu_id }}"><img src="{{ p.avatar_url or (osu_url ~ '/images/layout/avatar-guest.png') }}" alt="" width="30" height="30" align="left"><b>{{ p.username }}</b></a><br><img src="/assets/buddy-{% if p.busy %}busy{% elif p.away %}away{% else %}online{% endif %}.svg" alt="" width="10" height="10"> <span class="greytext">{{ _(p.status) }}</span></td>
+						{% endfor %}
+					</tr>
+				{% endfor %}
+			</table>
+		{% else %}
+			<span class="greytext">{{ _("Nobody is signed in right now. People set to Appear Offline aren't listed.") }}</span>
+		{% endif %}
+		<div class="gh6"></div>
+	{% endcall %}
+</td>
+<td width="9"></td>
+<td valign="top">
+	{% call msn.bluebox(_('New to Torii Messenger?')) %}
+		<table class="hbbtbl" cellspacing="0">
+			<tr><td class="gh12" colspan="2"></td></tr>
+			{{ msn.pill('/auth/login' if not session.osu_id else '/account', _('Sign in with Torii and get your address')) }}
+			{{ msn.pill('/download', _('Download Torii Messenger Setup')) }}
+			{{ msn.pill('/terms', _('Please review the Torii Messenger Terms of Use')) }}
+		</table>
+	{% endcall %}
+	{% call msn.bluebox(_('Already have Torii Messenger?')) %}
+		<table class="hbbtbl" cellspacing="0">
+			<tr><td class="gh12" colspan="2"></td></tr>
+			{{ msn.pill('/auth/login?for=friends', _('Bring your osu! friends over')) }}
+			{{ msn.pill('/account', _('Change your Messenger password')) }}
+			{{ msn.pill('/account/display-picture.png', _('Get your avatar as a display picture')) }}
+			{{ msn.pill('/today', _('Read Torii Today')) }}
+			<tr><td class="gh12" colspan="2"></td></tr>
+		</table>
+	{% endcall %}
+</td>
+</tr></table>
+{% endblock %}
